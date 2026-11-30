@@ -1,59 +1,115 @@
+
 const express = require("express");
 const passport = require("passport");
+
 const {
   createSite,
   getSiteById,
   getSites,
   deleteSitebyId,
   updateSiteById,
-  uploadImage,
-  deleteImage,
-  getEnabledSites,
+  uploadMedia,
+  deleteMedia,
+  setCoverMedia,
+  getEnabledSites
 } = require("../controller/site.js");
-const multer = require("multer");
-const path = require("path");
-const { randomUUID } = require("crypto");
+
+const {
+  loadSiteForMedia,
+  validateMediaParams,
+  createUpload
+} = require("../middlewares/siteMediaUpload");
+
 const siteRouter = express.Router();
 
-// Set storage engine
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, "uploads/");
-  },
-  filename: (req, file, cb) => {
-    const fileExtension = path.extname(file.originalname).toLowerCase();
-    cb(null, `${Date.now()}-${randomUUID()}${fileExtension}`);
-  },
-});
 
-// Check file type
-const fileFilter = (req, file, cb) => {
-  const allowedTypes = /jpeg|jpg|png/;
-  const extname = allowedTypes.test(
-    path.extname(file.originalname).toLowerCase()
-  );
-  const mimetype = allowedTypes.test(file.mimetype);
+// ==========================================
+// 1. SITE CRUD ROUTES
+// ==========================================
 
-  if (extname && mimetype) {
-    cb(null, true);
-  } else {
-    cb("Error: Images Only!");
-  }
-};
+siteRouter.post(
+  "/",
+  passport.authenticate("jwt", { session: false }),
+  createSite
+);
 
-const upload = multer({
-  storage: storage,
-  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
-  fileFilter: fileFilter,
-});
+siteRouter.get(
+  "/enabled",
+  getEnabledSites
+);
 
-siteRouter.post("/", passport.authenticate("jwt", { session: false }), createSite);
-siteRouter.get("/enabled", getEnabledSites);
-siteRouter.get("/", getSites);
-siteRouter.get("/:id", getSiteById);
-siteRouter.delete("/:id", passport.authenticate("jwt", { session: false }), deleteSitebyId);
-siteRouter.put("/:id", passport.authenticate("jwt", { session: false }), updateSiteById);
-siteRouter.post("/:id/upload", passport.authenticate("jwt", { session: false }), upload.array("images", 20), uploadImage);
-siteRouter.delete("/:id/upload", passport.authenticate("jwt", { session: false }), deleteImage);
+siteRouter.get(
+  "/",
+  getSites
+);
+
+siteRouter.get(
+  "/:id",
+  getSiteById
+);
+
+siteRouter.put(
+  "/:id",
+  passport.authenticate("jwt", { session: false }),
+  updateSiteById
+);
+
+siteRouter.delete(
+  "/:id",
+  passport.authenticate("jwt", { session: false }),
+  deleteSitebyId
+);
+
+
+// ==========================================
+// 2. MEDIA UPLOAD
+// ==========================================
+
+// Example:
+// POST /:id/media/photo/site
+// POST /:id/media/video/site
+// POST /:id/media/3d_model/site
+// POST /:id/media/document/certificate
+
+// Upload with a specified category
+siteRouter.post(
+  "/:id/media/:mediaType/:category",
+  passport.authenticate("jwt", { session: false }),
+  validateMediaParams,
+  loadSiteForMedia,
+  createUpload,
+  uploadMedia
+);
+
+// Upload without a category (defaults to "other")
+siteRouter.post(
+  "/:id/media/:mediaType",
+  passport.authenticate("jwt", { session: false }),
+  validateMediaParams,
+  loadSiteForMedia,
+  createUpload,
+  uploadMedia
+);
+
+
+// ==========================================
+// 3. MEDIA MANAGEMENT
+// ==========================================
+
+// Delete a media item
+siteRouter.delete(
+  "/:id/media/:mediaId",
+  passport.authenticate("jwt", { session: false }),
+  deleteMedia
+);
+
+
+// Set cover photograph
+siteRouter.put(
+  "/:id/media/:mediaId/cover",
+  passport.authenticate("jwt", { session: false }),
+  setCoverMedia
+);
+
 
 module.exports = siteRouter;

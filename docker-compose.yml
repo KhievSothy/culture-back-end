@@ -17,12 +17,13 @@ services:
       - app-network
 
   db:
-    container_name: mongo_db # Set the container name for MongoDB
-    image: mongo:latest # Use the official MongoDB image
+    container_name: mongo_db
+    image: mongo:latest
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
     volumes:
-      - mongo_data:/data/db # Persist MongoDB data
+      - mongo_data:/data/db
     networks:
-      - app-network # Connect to the same backend network as express-app
+      - app-network
 
   redis:
     image: redis:5
@@ -39,6 +40,7 @@ services:
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
       - /etc/letsencrypt:/etc/letsencrypt:ro
+      - ./uploads:/app/uploads:ro
 #      - ./nginx.conf:/etc/nginx/nginx.conf:ro
 #      - /home/ubuntu/nginx-html:/app/public
     depends_on:

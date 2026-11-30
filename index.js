@@ -23,6 +23,7 @@ const {
 } = require("./src/middlewares/index.js");
 const dbConnect = require("./src/db/db.js");
 const userRouter = require("./src/routes/user.js");
+const provinceRouter = require("./src/routes/province.js");
 const siteRouter = require("./src/routes/site.js");
 const artRouter = require("./src/routes/artifact.js");
 const lostRouter = require("./src/routes/lost_artifact.js");
@@ -34,10 +35,10 @@ const setupSwagger = require("./swagger/index.js");
 const cors = require("cors");
 const app = express();
 
-dbConnect().catch((err) => {
-  console.log(err);
-});
-redisClient.connect();
+// dbConnect().catch((err) => {
+//   console.log(err);
+// });
+// redisClient.connect();
 passport.use(jwtStrategy);
 
 // app.use(bodyParser.urlencoded())
@@ -71,6 +72,7 @@ app.use("/files", passport.authenticate("jwt", { session: false }), fileRouter);
 app.use(catchInterceptor(30 * 60));
 app.use(invalidateInterceptor);
 app.use("/users", passport.authenticate("jwt", { session: false }), userRouter);
+app.use("/provinces", passport.authenticate("jwt", { session: false }), provinceRouter);
 app.use("/artifacts", passport.authenticate("jwt", { session: false }), artRouter);
 app.use("/sites", siteRouter);
 app.use("/lost_artifacts", lostRouter);
@@ -79,6 +81,28 @@ app.use(handleError);
 
 setupSwagger(app);
 
-app.listen(process.env.PORT, function () {
-  console.log(`Server is running on port ${process.env.PORT}`);
-});
+// app.listen(process.env.PORT, function () {
+//   console.log(`Server is running on port ${process.env.PORT}`);
+// });
+
+async function startServer() {
+  try {
+    await dbConnect();
+
+    if (!redisClient.isOpen) {
+      await redisClient.connect();
+    }
+
+    if (!redisClient.isReady) {
+      throw new Error("Redis is not ready");
+    }
+
+    app.listen(process.env.PORT, () => {
+      console.log(`Server is running on port ${process.env.PORT}`);
+    });
+  } catch (error) {
+    console.error("Application startup failed:", error);
+    process.exit(1);
+  }
+}
+startServer();

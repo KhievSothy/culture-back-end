@@ -18,9 +18,10 @@ const openapi = {
   tags: [
     { name: "Authentication" },
     { name: "Files" },
-    { name: "Users" },
+    { name: "Artifacts" },
     { name: "Historical Sites" },
-    { name: "Lost Artefacts" },
+    { name: "Lost Artifacts" },
+    { name: "Users" },
   ],
   components: {
     securitySchemes: {
@@ -32,15 +33,14 @@ const openapi = {
       },
     },
     schemas: {
-      SignUp: {
+      Art: {
         type: "object",
-        required: ["firstname", "lastname", "email", "password", "confirmPassword"],
+        required: ["title", "category", "description"],
         properties: {
-          firstname: { type: "string", example: "John" },
-          lastname: { type: "string", example: "Smith" },
-          email: { type: "string", format: "email" },
-          password: { type: "string", minLength: 8 },
-          confirmPassword: { type: "string", minLength: 8 },
+          title: { type: "string" },
+          category: { type: "string" },
+          description: { type: "string" },
+          createdDate: { type: "string", format: "date-time" },
         },
       },
       Login: {
@@ -49,6 +49,66 @@ const openapi = {
         properties: {
           email: { type: "string", format: "email" },
           password: { type: "string" },
+        },
+      },
+      CreateUser: {
+        type: "object",
+        required: [
+          "username",
+          "firstname",
+          "lastname",
+          "email",
+          "password",
+        ],
+        properties: {
+          username: { type: "string" },
+          firstname: { type: "string" },
+          lastname: { type: "string" },
+          email: { type: "string", format: "email" },
+          password: { type: "string", minLength: 8 },
+          role: {
+            type: "string",
+            enum: ["registrar", "reviewer", "administrator", "management"],
+            default: "registrar",
+          },
+          provinceId: {
+            type: "string",
+            nullable: true,
+            description: "Required for registrar and reviewer. Null for administrator and management.",
+          },
+          dateOfBirth: {
+            type: "string",
+            format: "date",
+          },
+        },
+      },
+      UpdateUser: {
+        type: "object",
+        properties: {
+          username: { type: "string" },
+          firstname: { type: "string" },
+          lastname: { type: "string" },
+          email: { type: "string", format: "email" },
+          password: { type: "string", minLength: 8 },
+          role: {
+            type: "string",
+            enum: ["registrar", "reviewer", "administrator", "management"],
+          },
+          provinceId: {
+            type: "string",
+            nullable: true,
+          },
+          dateOfBirth: {
+            type: "string",
+            format: "date",
+          },
+        },
+      },
+      UpdateUserStatus: {
+        type: "object",
+        required: ["isActive"],
+        properties: {
+          isActive: { type: "boolean" },
         },
       },
       Message: {
@@ -147,15 +207,6 @@ function crudPaths(path, tag, schemaName) {
 }
 
 // Authentication
-openapi.paths["/auth/sign-up"] = {
-  post: {
-    tags: ["Authentication"],
-    summary: "Register a new user",
-    requestBody: jsonBody({ $ref: "#/components/schemas/SignUp" }),
-    responses: standardResponses,
-  },
-};
-
 openapi.paths["/auth/login"] = {
   post: {
     tags: ["Authentication"],
@@ -165,34 +216,8 @@ openapi.paths["/auth/login"] = {
   },
 };
 
-openapi.paths["/auth/google-oauth"] = {
-  get: {
-    tags: ["Authentication"],
-    summary: "Start Google OAuth authentication",
-    responses: {
-      "302": { description: "Redirect to Google authentication." },
-    },
-  },
-};
-
-openapi.paths["/auth/google-callback"] = {
-  get: {
-    tags: ["Authentication"],
-    summary: "Google OAuth callback",
-    parameters: [
-      {
-        name: "code",
-        in: "query",
-        required: false,
-        schema: { type: "string" },
-      },
-    ],
-    responses: standardResponses,
-  },
-};
-
 // JWT-protected CRUD resources
-Object.assign(openapi.paths, crudPaths("/users", "Users", "Message"));
+Object.assign(openapi.paths, crudPaths("/artifacts", "Artifacts", "Art"));
 
 // Files
 openapi.paths["/files/upload-single"] = {
@@ -370,11 +395,11 @@ openapi.paths["/sites/{id}/upload"] = {
   },
 };
 
-// Lost artefacts
+// Lost artifacts
 openapi.paths["/lost_artifacts"] = {
   get: {
-    tags: ["Lost Artefacts"],
-    summary: "Get all lost artefacts",
+    tags: ["Lost Artifacts"],
+    summary: "Get all lost artifacts",
     parameters: [
       { name: "join", in: "query", schema: { type: "string" } },
       { name: "title", in: "query", schema: { type: "string" } },
@@ -385,8 +410,8 @@ openapi.paths["/lost_artifacts"] = {
     responses: standardResponses,
   },
   post: {
-    tags: ["Lost Artefacts"],
-    summary: "Create a lost artefact",
+    tags: ["Lost Artifacts"],
+    summary: "Create a lost artifact",
     security: [{ BearerAuth: [] }],
     requestBody: jsonBody(),
     responses: standardResponses,
@@ -395,8 +420,8 @@ openapi.paths["/lost_artifacts"] = {
 
 openapi.paths["/lost_artifacts/enabled"] = {
   get: {
-    tags: ["Lost Artefacts"],
-    summary: "Get enabled lost artefacts",
+    tags: ["Lost Artifacts"],
+    summary: "Get enabled lost artifacts",
     responses: standardResponses,
   },
 };
@@ -411,20 +436,20 @@ openapi.paths["/lost_artifacts/{id}"] = {
     },
   ],
   get: {
-    tags: ["Lost Artefacts"],
-    summary: "Get a lost artefact by ID",
+    tags: ["Lost Artifacts"],
+    summary: "Get a lost artifact by ID",
     responses: standardResponses,
   },
   put: {
-    tags: ["Lost Artefacts"],
-    summary: "Update a lost artefact",
+    tags: ["Lost Artifacts"],
+    summary: "Update a lost artifact",
     security: [{ BearerAuth: [] }],
     requestBody: jsonBody(),
     responses: standardResponses,
   },
   delete: {
-    tags: ["Lost Artefacts"],
-    summary: "Delete a lost artefact",
+    tags: ["Lost Artifacts"],
+    summary: "Delete a lost artifact",
     security: [{ BearerAuth: [] }],
     responses: standardResponses,
   },
@@ -440,8 +465,8 @@ openapi.paths["/lost_artifacts/{id}/upload"] = {
     },
   ],
   post: {
-    tags: ["Lost Artefacts"],
-    summary: "Upload an image for a lost artefact (5 MB maximum)",
+    tags: ["Lost Artifacts"],
+    summary: "Upload an image for a lost artifact (5 MB maximum)",
     security: [{ BearerAuth: [] }],
     requestBody: {
       required: true,
@@ -460,10 +485,126 @@ openapi.paths["/lost_artifacts/{id}/upload"] = {
     responses: standardResponses,
   },
   delete: {
-    tags: ["Lost Artefacts"],
-    summary: "Delete an image from a lost artefact",
+    tags: ["Lost Artifacts"],
+    summary: "Delete an image from a lost artifact",
     security: [{ BearerAuth: [] }],
     responses: standardResponses,
+  },
+};
+
+// Administrator-only User Management APIs
+
+openapi.paths["/users"] = {
+  get: {
+    tags: ["Users"],
+    summary: "List and search user accounts",
+    description: "Administrator access required.",
+    security: [{ BearerAuth: [] }],
+    parameters: [
+      {
+        name: "search",
+        in: "query",
+        schema: { type: "string" },
+      },
+      {
+        name: "role",
+        in: "query",
+        schema: {
+          type: "string",
+          enum: ["registrar", "reviewer", "administrator", "management"],
+        },
+      },
+      {
+        name: "provinceId",
+        in: "query",
+        schema: { type: "string" },
+      },
+      {
+        name: "isActive",
+        in: "query",
+        schema: { type: "boolean" },
+      },
+      {
+        name: "page",
+        in: "query",
+        schema: { type: "integer", default: 1 },
+      },
+      {
+        name: "limit",
+        in: "query",
+        schema: { type: "integer", default: 20 },
+      },
+    ],
+    responses: standardResponses,
+  },
+  post: {
+    tags: ["Users"],
+    summary: "Create a user account",
+    description: "Administrator access required. Password will be securely hashed.",
+    security: [{ BearerAuth: [] }],
+    requestBody: jsonBody({
+      $ref: "#/components/schemas/CreateUser",
+    }),
+    responses: {
+      ...standardResponses,
+      "201": { description: "User account created successfully." },
+      "409": { description: "Username or email already exists." },
+    },
+  },
+};
+
+openapi.paths["/users/{id}"] = {
+  parameters: [
+    {
+      name: "id",
+      in: "path",
+      required: true,
+      schema: { type: "string" },
+      description: "User account ID.",
+    },
+  ],
+  get: {
+    tags: ["Users"],
+    summary: "Get a user account by ID",
+    security: [{ BearerAuth: [] }],
+    responses: standardResponses,
+  },
+  patch: {
+    tags: ["Users"],
+    summary: "Update a user account",
+    description: "Administrator access required. Password is optional.",
+    security: [{ BearerAuth: [] }],
+    requestBody: jsonBody({
+      $ref: "#/components/schemas/UpdateUser",
+    }),
+    responses: {
+      ...standardResponses,
+      "409": { description: "Duplicate username/email or last Administrator protection." },
+    },
+  },
+};
+
+openapi.paths["/users/{id}/status"] = {
+  parameters: [
+    {
+      name: "id",
+      in: "path",
+      required: true,
+      schema: { type: "string" },
+    },
+  ],
+  patch: {
+    tags: ["Users"],
+    summary: "Activate or deactivate a user account",
+    description: "Administrator access required. Cannot deactivate the last active Administrator.",
+    security: [{ BearerAuth: [] }],
+    requestBody: jsonBody({
+      $ref: "#/components/schemas/UpdateUserStatus",
+    }),
+    responses: {
+      ...standardResponses,
+      "409": { description: "Cannot deactivate the last active Administrator." },
+    },
   },
 };
 

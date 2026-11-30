@@ -28,12 +28,12 @@ const verifyJWT = asyncHandler(async (req, res, next) => {
 });
 const verifyRefresh = asyncHandler(async (req, res, next) => {
   const token = req.headers.authorization;
-  console.log(token);
+  //console.log(token);
   if (!token) {
     return res.status(401).json({ message: "Authentication failed" });
   }
   const extract = token.split(" ")[1];
-  console.log(process.env.JWT_REFRESH_SECRET)
+  //console.log(process.env.JWT_REFRESH_SECRET)
   const decoded = jwt.verify(extract, process.env.JWT_REFRESH_SECRET);
   const user = await UserModel.findById(decoded.id);
   // console.log(user)
@@ -126,28 +126,6 @@ const invalidateInterceptor = responseHandler()
       console.error("Error invalidating cache:", error);
     }
   });
-
-// const catchMiddleware = asyncHandler(async (req, res, next) => {
-//   try {
-//     if (req.method === "GET") {
-//       const { originalUrl } = req;
-//       const cachedData = await redisClient.get(originalUrl);
-
-//       if (cachedData !== null) {
-//         try {
-//           return res.json(JSON.parse(cachedData));
-//         } catch (error) {
-//           console.error("Error parsing cached JSON:", error);
-//         }
-//       }
-//     }
-//     next();
-//   } catch (error) {
-//     console.error("Error in caching middleware:", error);
-//     next(); // Ensure the request proceeds even if an error occurs
-//   }
-// });
-
 const storage = multer.diskStorage({
   destination: "./uploads",
   filename: function (req, file, cb) {
@@ -203,7 +181,24 @@ const permission = (action) =>
     }
     next();
   });
+// Check whether the authenticated user has an allowed role.
+const requireRole = (...allowedRoles) => {
+  return (req, res, next) => {
+    if (!req.user) {
+      return res.status(401).json({
+        message: "Authentication required",
+      });
+    }
 
+    if (!allowedRoles.includes(req.user.role)) {
+      return res.status(403).json({
+        message: "You do not have permission to perform this action",
+      });
+    }
+
+    next();
+  };
+};
 module.exports = {
   handleError,
   logger,
@@ -216,4 +211,5 @@ module.exports = {
   singleUpload,
   multipleUploads,
   permission,
+  requireRole,
 };

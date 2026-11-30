@@ -2,9 +2,8 @@ const mongoose = require("mongoose");
 
 const dbName = process.env.DB_NAME;
 const dbContainer = process.env.DB_SERVER;
-// Test editing
 // MongoDB connection URI
-const mongoURI = `mongodb://${dbContainer}:27017`;
+const mongoURI = `mongodb://${dbContainer}:27017/?replicaSet=rs0`;
 
 async function dbConnect() {
   mongoose.connection.on("connected", () => {
