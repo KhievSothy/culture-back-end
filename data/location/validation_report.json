@@ -1,0 +1,1258 @@
+{
+  "source": "MEF public dataset downloaded by the user; raw file retained unchanged",
+  "source_row_count": 14582,
+  "unique_entity_counts": {
+    "province": 25,
+    "district": 210,
+    "commune": 1661,
+    "village": 14528
+  },
+  "exported_entity_counts": {
+    "province": 25,
+    "district": 210,
+    "commune": 1661,
+    "village": 14477
+  },
+  "excluded_village_code_count": 51,
+  "excluded_village_codes": [
+    "02140401",
+    "02140402",
+    "02140403",
+    "02140404",
+    "02140405",
+    "02140406",
+    "02140407",
+    "02140408",
+    "02140409",
+    "02140410",
+    "04061500",
+    "04061600",
+    "04061700",
+    "04061800",
+    "04061900",
+    "04062000",
+    "04062100",
+    "0506140-",
+    "08120101",
+    "08120301",
+    "08120501",
+    "12091101",
+    "12091201",
+    "12091701",
+    "12091801",
+    "14110401",
+    "14110402",
+    "14110403",
+    "14110404",
+    "14110405",
+    "14110601",
+    "14110602",
+    "14110603",
+    "14110604",
+    "14110605",
+    "14110606",
+    "14110607",
+    "14110608",
+    "14110609",
+    "14110701",
+    "14110702",
+    "14110703",
+    "14110704",
+    "14110705",
+    "25031402",
+    "25031403",
+    "25031404",
+    "25031405",
+    "25031406",
+    "25031407",
+    "25031408"
+  ],
+  "data_quality": {
+    "missing_required_fields": {
+      "province": 0,
+      "district": 0,
+      "commune": 0,
+      "village": 0
+    },
+    "code_length_issues": 0,
+    "name_or_parent_conflict_counts": {
+      "province": 0,
+      "district": 1,
+      "commune": 11,
+      "village": 26
+    },
+    "village_parent_prefix_mismatch_unique_codes": 25,
+    "missing_parent_links": {
+      "district": 0,
+      "commune": 0,
+      "village_after_exclusion": 0
+    },
+    "district_commune_english_name_variants_only": 12
+  },
+  "parent_relationship_checks": {
+    "district": {
+      "missing_parent_count": 0,
+      "prefix_mismatch_count": 0,
+      "examples": []
+    },
+    "commune": {
+      "missing_parent_count": 0,
+      "prefix_mismatch_count": 0,
+      "examples": []
+    },
+    "village": {
+      "missing_parent_count": 0,
+      "prefix_mismatch_count": 25,
+      "examples": [
+        {
+          "code": "02140408",
+          "name_kh": "ជំនាប់គគីរ",
+          "name_en": "Chumnab Kokir",
+          "parent_code": "021405",
+          "level": "village",
+          "is_active": true
+        },
+        {
+          "code": "02140409",
+          "name_kh": "បឹងត្របែក",
+          "name_en": "Boeng Trabaek",
+          "parent_code": "021405",
+          "level": "village",
+          "is_active": true
+        },
+        {
+          "code": "02140410",
+          "name_kh": "អណ្តូងកន្លែង",
+          "name_en": "Andoung Kanlaeng",
+          "parent_code": "021405",
+          "level": "village",
+          "is_active": true
+        }
+      ]
+    }
+  },
+  "conflicts": [
+    {
+      "level": "district",
+      "code": "1212",
+      "different_values": {
+        "district_en": [
+          "Praek Pnov",
+          "Preaek Pnov"
+        ]
+      },
+      "source_row_numbers": [
+        7944,
+        7945,
+        7946,
+        7947,
+        7948,
+        7949,
+        7950,
+        7951,
+        7952,
+        7953,
+        7954,
+        7955,
+        7956,
+        7957,
+        7958,
+        7959,
+        7960,
+        7961,
+        7962,
+        7963,
+        7964,
+        7965,
+        7966,
+        7967,
+        7968,
+        7969,
+        7970,
+        7971,
+        7972,
+        7973,
+        7974,
+        7975,
+        7976,
+        7977,
+        7978,
+        7979,
+        7980,
+        7981,
+        7982,
+        7983,
+        7984,
+        7985,
+        7986,
+        7987,
+        7988,
+        7989,
+        7990,
+        7991,
+        7992,
+        7993,
+        7994,
+        7995,
+        7996,
+        7997,
+        7998,
+        7999,
+        8000,
+        8001,
+        8002
+      ]
+    },
+    {
+      "level": "commune",
+      "code": "070607",
+      "different_values": {
+        "commune_en": [
+          "Prasat Phnom Khyang",
+          "Prasat Phnum Khyang"
+        ]
+      },
+      "source_row_numbers": [
+        5520,
+        5521,
+        5522
+      ]
+    },
+    {
+      "level": "commune",
+      "code": "081004",
+      "different_values": {
+        "commune_en": [
+          "Kaoh Khsach Tonlea",
+          "Kaoh Khsach Tunlea"
+        ]
+      },
+      "source_row_numbers": [
+        6398,
+        6399,
+        6400,
+        6401,
+        6402,
+        6403,
+        6404,
+        6405
+      ]
+    },
+    {
+      "level": "commune",
+      "code": "120402",
+      "different_values": {
+        "commune_en": [
+          "Phsar Depou TI Pir",
+          "Phsar Depou Ti Pir"
+        ]
+      },
+      "source_row_numbers": [
+        7443,
+        7444,
+        7445,
+        7446,
+        7447,
+        7448,
+        7449,
+        7450,
+        7451,
+        7452,
+        7453
+      ]
+    },
+    {
+      "level": "commune",
+      "code": "120512",
+      "different_values": {
+        "commune_en": [
+          "Krang Pongro",
+          "Krang Pungro"
+        ]
+      },
+      "source_row_numbers": [
+        7613,
+        7614,
+        7615,
+        7616
+      ]
+    },
+    {
+      "level": "commune",
+      "code": "120801",
+      "different_values": {
+        "commune_en": [
+          "Phnom Penh Thmei",
+          "Phnum Penh Thmei"
+        ]
+      },
+      "source_row_numbers": [
+        7751,
+        7752,
+        7753,
+        7754,
+        7755,
+        7756
+      ]
+    },
+    {
+      "level": "commune",
+      "code": "120807",
+      "different_values": {
+        "commune_en": [
+          "Krang Thnong",
+          "Krang Thnung"
+        ]
+      },
+      "source_row_numbers": [
+        7777,
+        7778,
+        7779,
+        7780,
+        7781,
+        7782,
+        7783,
+        7784
+      ]
+    },
+    {
+      "level": "commune",
+      "code": "130302",
+      "different_values": {
+        "commune_en": [
+          "Toek Kraham",
+          "Tuek Kraham"
+        ]
+      },
+      "source_row_numbers": [
+        8204,
+        8205,
+        8206,
+        8207,
+        8208,
+        8209,
+        8210
+      ]
+    },
+    {
+      "level": "commune",
+      "code": "140305",
+      "different_values": {
+        "commune_en": [
+          "Kansaom Ak",
+          "Kansoam Ak"
+        ]
+      },
+      "source_row_numbers": [
+        8658,
+        8659,
+        8660,
+        8661,
+        8662,
+        8663,
+        8664,
+        8665,
+        8666
+      ]
+    },
+    {
+      "level": "commune",
+      "code": "170408",
+      "different_values": {
+        "commune_en": [
+          "Pongro Kraom",
+          "Pungro Kraom"
+        ]
+      },
+      "source_row_numbers": [
+        10560,
+        10561,
+        10562,
+        10563,
+        10564,
+        10565,
+        10566,
+        10567,
+        10568,
+        10569,
+        10570,
+        10571,
+        10572
+      ]
+    },
+    {
+      "level": "commune",
+      "code": "170409",
+      "different_values": {
+        "commune_en": [
+          "Pongro Leu",
+          "Pungro Leu"
+        ]
+      },
+      "source_row_numbers": [
+        10573,
+        10574,
+        10575,
+        10576,
+        10577,
+        10578,
+        10579,
+        10580,
+        10581,
+        10582
+      ]
+    },
+    {
+      "level": "commune",
+      "code": "210301",
+      "different_values": {
+        "commune_en": [
+          "Borei Chulsar",
+          "Bourei Chulsar"
+        ]
+      },
+      "source_row_numbers": [
+        12370,
+        12371,
+        12372,
+        12373,
+        12374,
+        12375,
+        12376
+      ]
+    },
+    {
+      "level": "village",
+      "code": "02140401",
+      "different_values": {
+        "village_kh": [
+          "កោះធំ",
+          "មុខរាហ៍ ២"
+        ],
+        "village_en": [
+          "Kaoh Thum",
+          "Mukh Rea Pir"
+        ],
+        "commune_code": [
+          "021404",
+          "021405"
+        ]
+      },
+      "source_row_numbers": [
+        1490,
+        1497
+      ]
+    },
+    {
+      "level": "village",
+      "code": "02140402",
+      "different_values": {
+        "village_kh": [
+          "ព្រះអណ្ដូង",
+          "ស្រះគុយ"
+        ],
+        "village_en": [
+          "Preah Andoung",
+          "Srah Kuy"
+        ],
+        "commune_code": [
+          "021404",
+          "021405"
+        ]
+      },
+      "source_row_numbers": [
+        1491,
+        1498
+      ]
+    },
+    {
+      "level": "village",
+      "code": "02140403",
+      "different_values": {
+        "village_kh": [
+          "ស្ដុកប្រវឹក",
+          "ស្វាយយ៉"
+        ],
+        "village_en": [
+          "Sdok Pravoek",
+          "Svay Ya"
+        ],
+        "commune_code": [
+          "021404",
+          "021405"
+        ]
+      },
+      "source_row_numbers": [
+        1492,
+        1499
+      ]
+    },
+    {
+      "level": "village",
+      "code": "02140404",
+      "different_values": {
+        "village_kh": [
+          "តាព្រាត",
+          "ទួលគគីរ"
+        ],
+        "village_en": [
+          "Ta Preat",
+          "Tuol Kokir"
+        ],
+        "commune_code": [
+          "021404",
+          "021405"
+        ]
+      },
+      "source_row_numbers": [
+        1493,
+        1500
+      ]
+    },
+    {
+      "level": "village",
+      "code": "02140405",
+      "different_values": {
+        "village_kh": [
+          "ទួលស្វាយ",
+          "ប្រឡាយ១៨"
+        ],
+        "village_en": [
+          "Pralay Dabprambei",
+          "Tuol Svay"
+        ],
+        "commune_code": [
+          "021404",
+          "021405"
+        ]
+      },
+      "source_row_numbers": [
+        1494,
+        1501
+      ]
+    },
+    {
+      "level": "village",
+      "code": "02140406",
+      "different_values": {
+        "village_kh": [
+          "ព្រៃអម្ពាន់",
+          "មុខរាហ៍១"
+        ],
+        "village_en": [
+          "Mukh Rea Muoy",
+          "Prey Ampoan"
+        ],
+        "commune_code": [
+          "021404",
+          "021405"
+        ]
+      },
+      "source_row_numbers": [
+        1495,
+        1502
+      ]
+    },
+    {
+      "level": "village",
+      "code": "02140407",
+      "different_values": {
+        "village_kh": [
+          "ជំនាប់ស្បូវភ្លាំង",
+          "ដង្ហោ"
+        ],
+        "village_en": [
+          "Chumnab Sbouv Phleang",
+          "Danghao"
+        ],
+        "commune_code": [
+          "021404",
+          "021405"
+        ]
+      },
+      "source_row_numbers": [
+        1496,
+        1503
+      ]
+    },
+    {
+      "level": "village",
+      "code": "0506140-",
+      "different_values": {
+        "village_kh": [
+          "កងមាស",
+          "ចំការចេក",
+          "ទឹកចេញ",
+          "ព្រីង",
+          "ភូមិទី ៣",
+          "ភូមិទី ៦",
+          "វាលធំ",
+          "សម្បទានសែនជ័យ",
+          "ស្រល់"
+        ],
+        "village_en": [
+          "Chamkar Chek",
+          "Kang Meas",
+          "Phum Ti Bei",
+          "Phum Ti Prammuoy",
+          "Pring",
+          "Sampaktean Saen Chey",
+          "Sral",
+          "Tuek Chenh",
+          "Veal Thum"
+        ]
+      },
+      "source_row_numbers": [
+        3754,
+        3755,
+        3756,
+        3757,
+        3758,
+        3759,
+        3760,
+        3761,
+        3762
+      ]
+    },
+    {
+      "level": "village",
+      "code": "08120101",
+      "different_values": {
+        "village_kh": [
+          "ក្បាលកោះ",
+          "ថ្មី",
+          "ទួលស្វាយ"
+        ],
+        "village_en": [
+          "Kbal Kaoh",
+          "Thmei",
+          "Tuol Svay"
+        ]
+      },
+      "source_row_numbers": [
+        6556,
+        6565,
+        6566
+      ]
+    },
+    {
+      "level": "village",
+      "code": "08120301",
+      "different_values": {
+        "village_kh": [
+          "ចាស់",
+          "ប្រធាតុ ក",
+          "ពោធិ៍រាម្មា ក",
+          "ពោធិ៍អណ្តែត",
+          "ព្រែកមេស្រុក",
+          "ព្រែកស្តី",
+          "ឡក្បឿង"
+        ],
+        "village_en": [
+          "Chas",
+          "La Kboeang",
+          "Pou Andaet",
+          "Pou Reammea Ka",
+          "Pratheat Ka",
+          "Preaek Me Srok",
+          "Preaek Sdei"
+        ]
+      },
+      "source_row_numbers": [
+        6574,
+        6583,
+        6584,
+        6585,
+        6586,
+        6587,
+        6588
+      ]
+    },
+    {
+      "level": "village",
+      "code": "08120501",
+      "different_values": {
+        "village_kh": [
+          "ក្បាលកោះទៀវ",
+          "ព្រែកគង់",
+          "ព្រែកសែម"
+        ],
+        "village_en": [
+          "Kbal Kaoh Tiev",
+          "Preaek Saem",
+          "Preaek Ta Kung"
+        ]
+      },
+      "source_row_numbers": [
+        6598,
+        6607,
+        6608
+      ]
+    },
+    {
+      "level": "village",
+      "code": "12091101",
+      "different_values": {
+        "village_kh": [
+          "ចំការស្បែង",
+          "ព្រៃពពេល",
+          "អណ្ដូងតាអន"
+        ],
+        "village_en": [
+          "Andoung Ta An",
+          "Chamkar Sbaeng",
+          "Prey Popel"
+        ]
+      },
+      "source_row_numbers": [
+        7798,
+        7807,
+        7808
+      ]
+    },
+    {
+      "level": "village",
+      "code": "12091201",
+      "different_values": {
+        "village_kh": [
+          "ត្រពាំងក្រសាំង",
+          "សាមគ្គី ១",
+          "សាមគ្គី ២",
+          "សាមគ្គី ៣",
+          "អក្សរ"
+        ],
+        "village_en": [
+          "Aksar",
+          "Sammeakki Bei",
+          "Sammeakki Muoy",
+          "Sammeakki Pir",
+          "Trapeang Krasang"
+        ]
+      },
+      "source_row_numbers": [
+        7809,
+        7818,
+        7819,
+        7820,
+        7821
+      ]
+    },
+    {
+      "level": "village",
+      "code": "12091701",
+      "different_values": {
+        "village_kh": [
+          "កប់គង",
+          "ក្រាំងដូនទៃ",
+          "ដំណាក់ត្រយឹង",
+          "ថ្មគោល ១",
+          "ព្រៃកំបុត",
+          "ព្រៃព្រីងខាងត្បូង១",
+          "ព្រៃសណ្ដែក",
+          "ស្រែជំរៅ"
+        ],
+        "village_en": [
+          "Damnak Trayueng",
+          "Kab Kong",
+          "Krang Doun Tey",
+          "Prey Kambot",
+          "Prey Pring Khang Tboung Muoy",
+          "Prey Sandaek",
+          "Srae Chumrov",
+          "Thma Koul Muoy"
+        ]
+      },
+      "source_row_numbers": [
+        7843,
+        7852,
+        7853,
+        7854,
+        7855,
+        7856,
+        7857,
+        7858
+      ]
+    },
+    {
+      "level": "village",
+      "code": "12091801",
+      "different_values": {
+        "village_kh": [
+          "ជម្ពូវ័ន២",
+          "ព្រៃទា១",
+          "ព្រៃស្វាយ",
+          "អង្គ",
+          "អង្គកែវ",
+          "អូរ ដឹម"
+        ],
+        "village_en": [
+          "Ang",
+          "Ang Kaev",
+          "Chumpou Voan Pir",
+          "Ou Daeum",
+          "Prey Svay",
+          "Prey Tea Muoy"
+        ]
+      },
+      "source_row_numbers": [
+        7859,
+        7868,
+        7869,
+        7870,
+        7871,
+        7872
+      ]
+    },
+    {
+      "level": "village",
+      "code": "14110401",
+      "different_values": {
+        "village_kh": [
+          "ពោធិ៍រៀងជើង",
+          "ស្វាយកំពីងពួយ"
+        ],
+        "village_en": [
+          "Pou Rieng Cheung",
+          "Svay Kampingpuoy"
+        ],
+        "commune_code": [
+          "141104",
+          "141107"
+        ]
+      },
+      "source_row_numbers": [
+        9313,
+        9330
+      ]
+    },
+    {
+      "level": "village",
+      "code": "14110402",
+      "different_values": {
+        "village_kh": [
+          "កំពង់ក្រមួន",
+          "ពោធិ៍រៀងត្បូង"
+        ],
+        "village_en": [
+          "Kampong Kramuon",
+          "Pou Rieng Tboung"
+        ],
+        "commune_code": [
+          "141104",
+          "141107"
+        ]
+      },
+      "source_row_numbers": [
+        9314,
+        9331
+      ]
+    },
+    {
+      "level": "village",
+      "code": "14110403",
+      "different_values": {
+        "village_kh": [
+          "ជ្រាវ",
+          "វាលព្រៅ"
+        ],
+        "village_en": [
+          "Chreav",
+          "Veal Prov"
+        ],
+        "commune_code": [
+          "141104",
+          "141107"
+        ]
+      },
+      "source_row_numbers": [
+        9315,
+        9332
+      ]
+    },
+    {
+      "level": "village",
+      "code": "14110404",
+      "different_values": {
+        "village_kh": [
+          "ពពឹស",
+          "យាយសល់"
+        ],
+        "village_en": [
+          "Popeus",
+          "Yeay Sal"
+        ],
+        "commune_code": [
+          "141104",
+          "141107"
+        ]
+      },
+      "source_row_numbers": [
+        9316,
+        9333
+      ]
+    },
+    {
+      "level": "village",
+      "code": "14110601",
+      "different_values": {
+        "village_kh": [
+          "កំពង់ឫស្សី",
+          "ព្រែកជ្រៃលើ"
+        ],
+        "village_en": [
+          "Kampong Ruessei",
+          "Preaek Chrey Leu"
+        ],
+        "commune_code": [
+          "141106",
+          "141109"
+        ]
+      },
+      "source_row_numbers": [
+        9323,
+        9335
+      ]
+    },
+    {
+      "level": "village",
+      "code": "14110602",
+      "different_values": {
+        "village_kh": [
+          "ព្រែកជ្រៃក្រោម",
+          "ល្វា"
+        ],
+        "village_en": [
+          "Lva",
+          "Preaek Chrey Kraom"
+        ],
+        "commune_code": [
+          "141106",
+          "141109"
+        ]
+      },
+      "source_row_numbers": [
+        9324,
+        9336
+      ]
+    },
+    {
+      "level": "village",
+      "code": "14110603",
+      "different_values": {
+        "village_kh": [
+          "ព្រៃមាស",
+          "អន្លង់ទ្រា"
+        ],
+        "village_en": [
+          "Anlung Trea",
+          "Prey Meas"
+        ],
+        "commune_code": [
+          "141106",
+          "141109"
+        ]
+      },
+      "source_row_numbers": [
+        9325,
+        9337
+      ]
+    },
+    {
+      "level": "village",
+      "code": "14110604",
+      "different_values": {
+        "village_kh": [
+          "ត្នោត",
+          "បាក់ដោក"
+        ],
+        "village_en": [
+          "Bak Daok",
+          "Thnaot"
+        ],
+        "commune_code": [
+          "141106",
+          "141109"
+        ]
+      },
+      "source_row_numbers": [
+        9326,
+        9338
+      ]
+    },
+    {
+      "level": "village",
+      "code": "14110605",
+      "different_values": {
+        "village_kh": [
+          "ពាមស្ដី",
+          "ស្លា"
+        ],
+        "village_en": [
+          "Peam Sdei",
+          "Sla"
+        ],
+        "commune_code": [
+          "141106",
+          "141109"
+        ]
+      },
+      "source_row_numbers": [
+        9327,
+        9339
+      ]
+    },
+    {
+      "level": "village",
+      "code": "14110606",
+      "different_values": {
+        "village_kh": [
+          "ជ្រៃគ្រហ៊ឹម",
+          "អន្លង់ទ្រាជើង"
+        ],
+        "village_en": [
+          "Anlung Trea Cheung",
+          "Chrey Krohuem"
+        ],
+        "commune_code": [
+          "141106",
+          "141109"
+        ]
+      },
+      "source_row_numbers": [
+        9328,
+        9340
+      ]
+    },
+    {
+      "level": "village",
+      "code": "14110607",
+      "different_values": {
+        "village_kh": [
+          "កំពង់ឫស្សីជើង",
+          "អន្លង់ទ្រាត្បូង"
+        ],
+        "village_en": [
+          "Anlung Trea Tboung",
+          "Kampong Ruessei Cheung"
+        ],
+        "commune_code": [
+          "141106",
+          "141109"
+        ]
+      },
+      "source_row_numbers": [
+        9329,
+        9341
+      ]
+    }
+  ],
+  "village_parent_prefix_mismatches": [
+    {
+      "level": "village",
+      "code": "02140408",
+      "parent_code": "021405",
+      "source_row_numbers": [
+        1504
+      ]
+    },
+    {
+      "level": "village",
+      "code": "02140409",
+      "parent_code": "021405",
+      "source_row_numbers": [
+        1505
+      ]
+    },
+    {
+      "level": "village",
+      "code": "02140410",
+      "parent_code": "021405",
+      "source_row_numbers": [
+        1506
+      ]
+    },
+    {
+      "level": "village",
+      "code": "04061500",
+      "parent_code": "040614",
+      "source_row_numbers": [
+        2848
+      ]
+    },
+    {
+      "level": "village",
+      "code": "04061600",
+      "parent_code": "040614",
+      "source_row_numbers": [
+        2849
+      ]
+    },
+    {
+      "level": "village",
+      "code": "04061700",
+      "parent_code": "040614",
+      "source_row_numbers": [
+        2850
+      ]
+    },
+    {
+      "level": "village",
+      "code": "04061800",
+      "parent_code": "040614",
+      "source_row_numbers": [
+        2851
+      ]
+    },
+    {
+      "level": "village",
+      "code": "04061900",
+      "parent_code": "040614",
+      "source_row_numbers": [
+        2852
+      ]
+    },
+    {
+      "level": "village",
+      "code": "04062000",
+      "parent_code": "040614",
+      "source_row_numbers": [
+        2853
+      ]
+    },
+    {
+      "level": "village",
+      "code": "04062100",
+      "parent_code": "040614",
+      "source_row_numbers": [
+        2854
+      ]
+    },
+    {
+      "level": "village",
+      "code": "14110405",
+      "parent_code": "141107",
+      "source_row_numbers": [
+        9334
+      ]
+    },
+    {
+      "level": "village",
+      "code": "14110608",
+      "parent_code": "141109",
+      "source_row_numbers": [
+        9342
+      ]
+    },
+    {
+      "level": "village",
+      "code": "14110609",
+      "parent_code": "141109",
+      "source_row_numbers": [
+        9343
+      ]
+    },
+    {
+      "level": "village",
+      "code": "14110701",
+      "parent_code": "141110",
+      "source_row_numbers": [
+        9344
+      ]
+    },
+    {
+      "level": "village",
+      "code": "14110702",
+      "parent_code": "141110",
+      "source_row_numbers": [
+        9345
+      ]
+    },
+    {
+      "level": "village",
+      "code": "14110703",
+      "parent_code": "141110",
+      "source_row_numbers": [
+        9346
+      ]
+    },
+    {
+      "level": "village",
+      "code": "14110704",
+      "parent_code": "141110",
+      "source_row_numbers": [
+        9347
+      ]
+    },
+    {
+      "level": "village",
+      "code": "14110705",
+      "parent_code": "141110",
+      "source_row_numbers": [
+        9348
+      ]
+    },
+    {
+      "level": "village",
+      "code": "25031402",
+      "parent_code": "250315",
+      "source_row_numbers": [
+        14043
+      ]
+    },
+    {
+      "level": "village",
+      "code": "25031403",
+      "parent_code": "250316",
+      "source_row_numbers": [
+        14044
+      ]
+    },
+    {
+      "level": "village",
+      "code": "25031404",
+      "parent_code": "250317",
+      "source_row_numbers": [
+        14045
+      ]
+    },
+    {
+      "level": "village",
+      "code": "25031405",
+      "parent_code": "250318",
+      "source_row_numbers": [
+        14046
+      ]
+    },
+    {
+      "level": "village",
+      "code": "25031406",
+      "parent_code": "250319",
+      "source_row_numbers": [
+        14047
+      ]
+    },
+    {
+      "level": "village",
+      "code": "25031407",
+      "parent_code": "250320",
+      "source_row_numbers": [
+        14048
+      ]
+    },
+    {
+      "level": "village",
+      "code": "25031408",
+      "parent_code": "250321",
+      "source_row_numbers": [
+        14049
+      ]
+    }
+  ],
+  "important_notes": [
+    "Repeated province, district, and commune values in the raw file are expected because each source row represents a village and repeats its parent hierarchy.",
+    "The normalized files contain one record per unique administrative code.",
+    "For province, district, and commune records with English-name spelling variants only, the first occurrence is retained in the normalized file and all variants are listed under conflicts for review.",
+    "Village records with conflicting names or parent commune codes, or a village code that does not begin with its stated commune code, are excluded from villages.json and listed for manual review.",
+    "No source data has been overwritten or deleted. The original raw JSON should remain the authoritative unmodified copy until official review."
+  ]
+}

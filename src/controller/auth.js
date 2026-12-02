@@ -40,6 +40,7 @@ const login = asyncHandler(async (req, res) => {
   const allowedRoles = [
     "registrar",
     "reviewer",
+    "approver",
     "administrator",
     "management",
   ];
@@ -67,5 +68,20 @@ const login = asyncHandler(async (req, res) => {
 
   return res.json({ token });
 });
+const getMe = asyncHandler(async (req, res) => {
+  const user = await UserModel.findById(req.user._id)
+    .select(
+      "username email firstname lastname role permissions organizationUnitId position provinceId isActive"
+    );
 
-module.exports = { login };
+  if (!user || user.isActive !== true) {
+    return res.status(404).json({
+      message: "User profile not found",
+    });
+  }
+
+  return res.json({
+    data: user,
+  });
+});
+module.exports = { login, getMe };

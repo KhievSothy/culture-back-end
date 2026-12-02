@@ -1,28 +1,36 @@
-
 const asyncHandler = require("express-async-handler");
 const bcrypt = require("bcrypt");
 const mongoose = require("mongoose");
 const zxcvbn = require("zxcvbn");
+
 const UserModel = require("../models/user");
 const SystemGuard = require("../models/systemGuard");
 const ProvinceModel = require("../models/province");
+const OrganizationUnitModel = require("../models/organizationUnit");
 
 const ALLOWED_ROLES = [
   "registrar",
   "reviewer",
+  "approver",
   "administrator",
   "management",
 ];
 
+const ALLOWED_PERMISSIONS = [
+  "site.register",
+  "site.review",
+  "site.approve",
+  "site.manage",
+];
+
 const PASSWORD_ROUNDS = 12;
+
 const validatePassword = (password, userInputs = []) => {
   if (typeof password !== "string") {
     return "Password must be a string";
   }
 
-  const passwordLength = Array.from(password).length;
-
-  if (passwordLength < 15) {
+  if (Array.from(password).length < 15) {
     return "Password must contain at least 15 characters";
   }
 
@@ -42,6 +50,7 @@ const validatePassword = (password, userInputs = []) => {
 
   return null;
 };
+
 const safeUser = (user) => {
   const data = user.toObject ? user.toObject() : { ...user };
   delete data.password;
@@ -51,22 +60,40 @@ const safeUser = (user) => {
 const escapeRegex = (value) =>
   value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-const validateRoleProvince = (role, provinceId) => {
+const validateRole = (role) => {
   if (!ALLOWED_ROLES.includes(role)) {
     return "Invalid user role";
-  }
-
-  if (role === "registrar" || role === "reviewer") {
-    if (!provinceId || !mongoose.isValidObjectId(provinceId)) {
-      return "A valid provinceId is required for this role";
-    }
-  } else if (provinceId !== null && provinceId !== undefined && provinceId !== "") {
-    return "Administrators and Management users must not have a provinceId";
   }
 
   return null;
 };
 
+const validatePermissions = (permissions) => {
+  if (!Array.isArray(permissions)) {
+    return "Permissions must be an array";
+  }
+
+  const invalid = permissions.filter(
+    (permission) => !ALLOWED_PERMISSIONS.includes(permission)
+  );
+
+  if (invalid.length > 0) {
+    return `Invalid permissions: ${invalid.join(", ")}`;
+  }
+
+  return null;
+};
+
+const normalizeOptionalId = (value) =>
+  value === "" || value === undefined ? null : value;
+
+const validateObjectId = (value, fieldName) => {
+  if (value !== null && !mongoose.isValidObjectId(value)) {
+    return `Invalid ${fieldName}`;
+  }
+
+  return null;
+};
 
 const lockSystemGuard = async (guardId, session) => {
   const guard = await SystemGuard.findOneAndUpdate(
@@ -125,6 +152,45 @@ const withAdministratorGuard = async (operation) => {
   }
 };
 
+// Validate optional province and organizational assignments.
+const validateAssignments = async (
+  provinceId,
+  organizationUnitId,
+  session
+) => {
+  if (provinceId) {
+    const province = await ProvinceModel.findOne({
+      _id: provinceId,
+      isActive: true,
+    })
+      .select("_id")
+      .session(session);
+
+    if (!province) {
+      const error = new Error("Province does not exist or is inactive");
+      error.code = "INVALID_PROVINCE";
+      throw error;
+    }
+  }
+
+  if (organizationUnitId) {
+    const unit = await OrganizationUnitModel.findOne({
+      _id: organizationUnitId,
+      isActive: true,
+    })
+      .select("_id")
+      .session(session);
+
+    if (!unit) {
+      const error = new Error(
+        "Organization unit does not exist or is inactive"
+      );
+      error.code = "INVALID_ORGANIZATION_UNIT";
+      throw error;
+    }
+  }
+};
+
 // Create an account
 const createUser = asyncHandler(async (req, res) => {
   const {
@@ -135,16 +201,13 @@ const createUser = asyncHandler(async (req, res) => {
     password,
     role,
     provinceId,
+    organizationUnitId,
+    position,
+    permissions,
     dateOfBirth,
   } = req.body;
 
-  if (
-    !username ||
-    !firstname ||
-    !lastname ||
-    !email ||
-    !password
-  ) {
+  if (!username || !firstname || !lastname || !email || !password) {
     return res.status(400).json({
       message: "Username, firstname, lastname, email and password are required",
     });
@@ -158,82 +221,100 @@ const createUser = asyncHandler(async (req, res) => {
   ]);
 
   if (passwordError) {
-    return res.status(400).json({
-      message: passwordError,
-    });
+    return res.status(400).json({ message: passwordError });
   }
 
   const assignedRole = role || "registrar";
-  const assignedProvince = provinceId || null;
+  const assignedProvince = normalizeOptionalId(provinceId);
+  const assignedOrganization = normalizeOptionalId(organizationUnitId);
+  const assignedPermissions = permissions === undefined ? [] : permissions;
 
-  const validationError = validateRoleProvince(
-    assignedRole,
-    assignedProvince
+  const roleError = validateRole(assignedRole);
+  if (roleError) {
+    return res.status(400).json({ message: roleError });
+  }
+
+  const permissionError = validatePermissions(assignedPermissions);
+  if (permissionError) {
+    return res.status(400).json({ message: permissionError });
+  }
+
+  const provinceError = validateObjectId(
+    assignedProvince,
+    "provinceId"
   );
 
-  if (validationError) {
-    return res.status(400).json({ message: validationError });
+  if (provinceError) {
+    return res.status(400).json({ message: provinceError });
+  }
+
+  const organizationError = validateObjectId(
+    assignedOrganization,
+    "organizationUnitId"
+  );
+
+  if (organizationError) {
+    return res.status(400).json({ message: organizationError });
+  }
+
+  if (position !== undefined && typeof position !== "string") {
+    return res.status(400).json({
+      message: "Position must be a string",
+    });
   }
 
   const hashedPassword = await bcrypt.hash(password, PASSWORD_ROUNDS);
 
-  
-try {
-  const user = await withProvinceAssignmentGuard(async (session) => {
-    // Verify that the assigned province exists and is active.
-    if (assignedProvince) {
-      const province = await ProvinceModel.findOne({
-        _id: assignedProvince,
-        isActive: true,
-      })
-        .select("_id")
-        .session(session);
+  try {
+    const user = await withProvinceAssignmentGuard(async (session) => {
+      await validateAssignments(
+        assignedProvince,
+        assignedOrganization,
+        session
+      );
 
-      if (!province) {
-        const error = new Error("Province does not exist or is inactive");
-        error.code = "INVALID_PROVINCE";
-        throw error;
-      }
+      const newUser = new UserModel({
+        username,
+        firstname,
+        lastname,
+        email,
+        password: hashedPassword,
+        role: assignedRole,
+        permissions: [...new Set(assignedPermissions)],
+        provinceId: assignedProvince,
+        organizationUnitId: assignedOrganization,
+        position: position ? position.trim() : "",
+        dateOfBirth: dateOfBirth || undefined,
+        type: "PW",
+        isActive: true,
+        createdBy: req.user._id,
+      });
+
+      await newUser.save({ session });
+
+      return newUser;
+    });
+
+    return res.status(201).json({
+      message: "User account created successfully",
+      user: safeUser(user),
+    });
+  } catch (error) {
+    if (
+      error.code === "INVALID_PROVINCE" ||
+      error.code === "INVALID_ORGANIZATION_UNIT"
+    ) {
+      return res.status(400).json({ message: error.message });
     }
 
-    const newUser = new UserModel({
-      username,
-      firstname,
-      lastname,
-      email,
-      password: hashedPassword,
-      role: assignedRole,
-      provinceId: assignedProvince,
-      dateOfBirth: dateOfBirth || undefined,
-      type: "PW",
-      isActive: true,
-      createdBy: req.user._id,
-    });
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "Username or email already exists",
+      });
+    }
 
-    await newUser.save({ session });
-
-    return newUser;
-  });
-
-  return res.status(201).json({
-    message: "User account created successfully",
-    user: safeUser(user),
-  });
-} catch (error) {
-  if (error.code === "INVALID_PROVINCE") {
-    return res.status(400).json({
-      message: error.message,
-    });
+    throw error;
   }
-
-  if (error.code === 11000) {
-    return res.status(409).json({
-      message: "Username or email already exists",
-    });
-  }
-
-  throw error;
-}
 });
 
 // Get accounts with optional search and filters
@@ -250,6 +331,7 @@ const getUsers = asyncHandler(async (req, res) => {
     if (!ALLOWED_ROLES.includes(req.query.role)) {
       return res.status(400).json({ message: "Invalid role filter" });
     }
+
     filter.role = req.query.role;
   }
 
@@ -257,18 +339,39 @@ const getUsers = asyncHandler(async (req, res) => {
     if (!mongoose.isValidObjectId(req.query.provinceId)) {
       return res.status(400).json({ message: "Invalid provinceId" });
     }
+
     filter.provinceId = req.query.provinceId;
+  }
+
+  if (req.query.organizationUnitId) {
+    if (!mongoose.isValidObjectId(req.query.organizationUnitId)) {
+      return res.status(400).json({
+        message: "Invalid organizationUnitId",
+      });
+    }
+
+    filter.organizationUnitId = req.query.organizationUnitId;
+  }
+
+  if (req.query.permission) {
+    if (!ALLOWED_PERMISSIONS.includes(req.query.permission)) {
+      return res.status(400).json({ message: "Invalid permission filter" });
+    }
+
+    filter.permissions = req.query.permission;
   }
 
   if (req.query.isActive !== undefined) {
     if (!["true", "false"].includes(req.query.isActive)) {
       return res.status(400).json({ message: "Invalid isActive filter" });
     }
+
     filter.isActive = req.query.isActive === "true";
   }
 
   if (req.query.search) {
     const search = new RegExp(escapeRegex(req.query.search), "i");
+
     filter.$or = [
       { username: search },
       { firstname: search },
@@ -280,10 +383,12 @@ const getUsers = asyncHandler(async (req, res) => {
   const [users, total] = await Promise.all([
     UserModel.find(filter)
       .select("-password")
+      .populate("organizationUnitId", "code name_en name_km unitType")
       .sort({ createdDate: -1 })
       .skip((page - 1) * limit)
       .limit(limit)
       .lean(),
+
     UserModel.countDocuments(filter),
   ]);
 
@@ -306,7 +411,9 @@ const getUserById = asyncHandler(async (req, res) => {
     return res.status(400).json({ message: "Invalid user ID" });
   }
 
-  const user = await UserModel.findById(id).select("-password");
+  const user = await UserModel.findById(id)
+    .select("-password")
+    .populate("organizationUnitId", "code name_en name_km unitType");
 
   if (!user) {
     return res.status(404).json({ message: "User not found" });
@@ -315,9 +422,7 @@ const getUserById = asyncHandler(async (req, res) => {
   return res.json({ user });
 });
 
-// Update account details and Administrator-assigned permissions
-
-// Update account details and Administrator-assigned permissions
+// Update account details and administrator-assigned permissions
 const updateUserById = asyncHandler(async (req, res) => {
   const { id } = req.params;
 
@@ -334,20 +439,71 @@ const updateUserById = asyncHandler(async (req, res) => {
     password,
     role,
     provinceId,
+    permissions,
+    organizationUnitId,
+    position,
   } = req.body;
 
   const isSelf = id === req.user._id.toString();
 
-  const changesPermissions =
-    role !== undefined || provinceId !== undefined;
+  const changesAssignments =
+    role !== undefined ||
+    provinceId !== undefined ||
+    permissions !== undefined ||
+    organizationUnitId !== undefined ||
+    position !== undefined;
 
-  if (isSelf && changesPermissions) {
+  if (isSelf && changesAssignments) {
     return res.status(403).json({
-      message: "You cannot change your own role or province assignment",
+      message:
+        "You cannot change your own role, permissions, organization, position or province assignment",
     });
   }
 
-  // Apply account changes and save
+  if (role !== undefined) {
+    const roleError = validateRole(role);
+
+    if (roleError) {
+      return res.status(400).json({ message: roleError });
+    }
+  }
+
+  if (permissions !== undefined) {
+    const permissionError = validatePermissions(permissions);
+
+    if (permissionError) {
+      return res.status(400).json({ message: permissionError });
+    }
+  }
+
+  if (provinceId !== undefined) {
+    const error = validateObjectId(
+      normalizeOptionalId(provinceId),
+      "provinceId"
+    );
+
+    if (error) {
+      return res.status(400).json({ message: error });
+    }
+  }
+
+  if (organizationUnitId !== undefined) {
+    const error = validateObjectId(
+      normalizeOptionalId(organizationUnitId),
+      "organizationUnitId"
+    );
+
+    if (error) {
+      return res.status(400).json({ message: error });
+    }
+  }
+
+  if (position !== undefined && typeof position !== "string") {
+    return res.status(400).json({
+      message: "Position must be a string",
+    });
+  }
+
   const applyUpdates = async (user, session = null) => {
     if (!user) {
       const error = new Error("USER_NOT_FOUND");
@@ -355,43 +511,26 @@ const updateUserById = asyncHandler(async (req, res) => {
       throw error;
     }
 
-    if (changesPermissions) {
+    if (changesAssignments) {
       const newRole = role !== undefined ? role : user.role;
 
       const newProvince =
         provinceId !== undefined
-          ? provinceId
-          : newRole === "administrator" || newRole === "management"
-            ? null
-            : user.provinceId;
+          ? normalizeOptionalId(provinceId)
+          : user.provinceId;
 
-      const validationError = validateRoleProvince(
-        newRole,
-        newProvince
+      const newOrganization =
+        organizationUnitId !== undefined
+          ? normalizeOptionalId(organizationUnitId)
+          : user.organizationUnitId;
+
+      await validateAssignments(
+        newProvince,
+        newOrganization,
+        session
       );
-      
-      if (newRole === "registrar" || newRole === "reviewer") {
-        const province = await ProvinceModel.findOne({
-          _id: newProvince,
-          isActive: true,
-        })
-          .select("_id")
-          .session(session);
 
-        if (!province) {
-          const error = new Error("Province does not exist or is inactive");
-          error.code = "INVALID_PROVINCE";
-          throw error;
-        }
-      }
-
-      if (validationError) {
-        const error = new Error(validationError);
-        error.code = "INVALID_ROLE_PROVINCE";
-        throw error;
-      }
-
-      // Protect the last active Administrator
+      // Protect the last active Administrator.
       if (
         user.role === "administrator" &&
         user.isActive === true &&
@@ -417,11 +556,16 @@ const updateUserById = asyncHandler(async (req, res) => {
       }
 
       user.role = newRole;
+      user.provinceId = newProvince;
+      user.organizationUnitId = newOrganization;
 
-      user.provinceId =
-        newRole === "administrator" || newRole === "management"
-          ? null
-          : newProvince;
+      if (permissions !== undefined) {
+        user.permissions = [...new Set(permissions)];
+      }
+
+      if (position !== undefined) {
+        user.position = position.trim();
+      }
     }
 
     if (username !== undefined) user.username = username;
@@ -459,8 +603,7 @@ const updateUserById = asyncHandler(async (req, res) => {
   try {
     let updatedUser;
 
-    if (changesPermissions) {
-      // Serialize permission changes through the shared guard
+    if (changesAssignments) {
       updatedUser = await withAdministratorGuard(async (session) => {
         const user = await UserModel.findById(id)
           .select("+password")
@@ -469,13 +612,10 @@ const updateUserById = asyncHandler(async (req, res) => {
         return applyUpdates(user, session);
       });
     } else {
-      // Ordinary profile/password changes do not need the guard
       const user = await UserModel.findById(id).select("+password");
 
       if (!user) {
-        return res.status(404).json({
-          message: "User not found",
-        });
+        return res.status(404).json({ message: "User not found" });
       }
 
       updatedUser = await applyUpdates(user);
@@ -485,7 +625,6 @@ const updateUserById = asyncHandler(async (req, res) => {
       message: "User account updated successfully",
       user: safeUser(updatedUser),
     });
-
   } catch (error) {
     if (error.code === "LAST_ACTIVE_ADMIN") {
       return res.status(409).json({
@@ -494,25 +633,15 @@ const updateUserById = asyncHandler(async (req, res) => {
     }
 
     if (error.code === "USER_NOT_FOUND") {
-      return res.status(404).json({
-        message: "User not found",
-      });
+      return res.status(404).json({ message: "User not found" });
     }
 
-    if (error.code === "INVALID_ROLE_PROVINCE") {
-      return res.status(400).json({
-        message: error.message,
-      });
-    }
-    if (error.code === "INVALID_PROVINCE") {
-      return res.status(400).json({
-        message: error.message,
-      });
-    }
-    if (error.code === "INVALID_PASSWORD") {
-      return res.status(400).json({
-        message: error.message,
-      });
+    if (
+      error.code === "INVALID_PROVINCE" ||
+      error.code === "INVALID_ORGANIZATION_UNIT" ||
+      error.code === "INVALID_PASSWORD"
+    ) {
+      return res.status(400).json({ message: error.message });
     }
 
     if (error.code === 11000) {
@@ -525,8 +654,7 @@ const updateUserById = asyncHandler(async (req, res) => {
   }
 });
 
-
- // Activate or deactivate an account
+// Activate or deactivate an account
 const updateUserStatus = asyncHandler(async (req, res) => {
   const { id } = req.params;
   const { isActive } = req.body;
@@ -585,7 +713,6 @@ const updateUserStatus = asyncHandler(async (req, res) => {
       message: `User account ${isActive ? "activated" : "deactivated"} successfully`,
       user: safeUser(updatedUser),
     });
-
   } catch (error) {
     if (error.code === "LAST_ACTIVE_ADMIN") {
       return res.status(409).json({
@@ -594,15 +721,12 @@ const updateUserStatus = asyncHandler(async (req, res) => {
     }
 
     if (error.code === "USER_NOT_FOUND") {
-      return res.status(404).json({
-        message: "User not found",
-      });
+      return res.status(404).json({ message: "User not found" });
     }
 
     throw error;
   }
 });
-
 
 module.exports = {
   createUser,

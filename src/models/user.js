@@ -41,8 +41,41 @@ const userSchema = new mongoose.Schema({
     },
     role: {
         type: String,
-        enum: ["registrar", "reviewer", "administrator", "management"],
+        enum: [
+            "registrar",
+            "reviewer",
+            "approver",
+            "administrator",
+            "management"
+        ],
         default: "registrar"
+    },
+    // Additional workflow permissions assigned by administrators
+    permissions: {
+        type: [{
+            type: String,
+            enum: [
+                "site.register",
+                "site.review",
+                "site.approve",
+                "site.manage"
+            ]
+        }],
+        default: []
+    },
+
+    // Organizational assignment
+    organizationUnitId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "OrganizationUnits",
+        default: null
+    },
+
+    // Official position or job title
+    position: {
+        type: String,
+        trim: true,
+        default: ""
     },
     provinceId: {
         type: mongoose.Schema.Types.ObjectId,

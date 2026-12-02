@@ -1,0 +1,202 @@
+[
+  {
+    "code": "01",
+    "name_kh": "បន្ទាយមានជ័យ",
+    "name_en": "Banteay Meanchey",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "02",
+    "name_kh": "បាត់ដំបង",
+    "name_en": "Battambang",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "03",
+    "name_kh": "កំពង់ចាម",
+    "name_en": "Kampong Cham",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "04",
+    "name_kh": "កំពង់ឆ្នាំង",
+    "name_en": "Kampong Chhnang",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "05",
+    "name_kh": "កំពង់ស្ពឺ",
+    "name_en": "Kampong Speu",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "06",
+    "name_kh": "កំពង់ធំ",
+    "name_en": "Kampong Thom",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "07",
+    "name_kh": "កំពត",
+    "name_en": "Kampot",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "08",
+    "name_kh": "កណ្ដាល",
+    "name_en": "Kandal",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "09",
+    "name_kh": "កោះកុង",
+    "name_en": "Koh Kong",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "10",
+    "name_kh": "ក្រចេះ",
+    "name_en": "Kratie",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "11",
+    "name_kh": "មណ្ឌលគិរី",
+    "name_en": "Mondul Kiri",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "12",
+    "name_kh": "រាជធានីភ្នំពេញ",
+    "name_en": "Phnom Penh",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "13",
+    "name_kh": "ព្រះវិហារ",
+    "name_en": "Preah Vihear",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "14",
+    "name_kh": "ព្រៃវែង",
+    "name_en": "Prey Veng",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "15",
+    "name_kh": "ពោធិ៍សាត់",
+    "name_en": "Pursat",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "16",
+    "name_kh": "រតនគិរី",
+    "name_en": "Ratanak Kiri",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "17",
+    "name_kh": "សៀមរាប",
+    "name_en": "Siemreap",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "18",
+    "name_kh": "ព្រះសីហនុ",
+    "name_en": "Sihanoukville",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "19",
+    "name_kh": "ស្ទឹងត្រែង",
+    "name_en": "Stung Treng",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "20",
+    "name_kh": "ស្វាយរៀង",
+    "name_en": "Svay Rieng",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "21",
+    "name_kh": "តាកែវ",
+    "name_en": "Takeo",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "22",
+    "name_kh": "ឧត្ដរមានជ័យ",
+    "name_en": "Otdar Meanchey",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "23",
+    "name_kh": "កែប",
+    "name_en": "Kep",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "24",
+    "name_kh": "ប៉ៃលិន",
+    "name_en": "Pailin",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  },
+  {
+    "code": "25",
+    "name_kh": "ត្បូងឃ្មុំ",
+    "name_en": "Tboung Khmum",
+    "parent_code": null,
+    "level": "province",
+    "is_active": true
+  }
+]

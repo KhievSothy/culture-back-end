@@ -1,0 +1,586 @@
+[
+  {
+    "group": "Religion",
+    "code": "1",
+    "name_kh": "ពុទ្ធសាសនា",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Religion",
+    "code": "2",
+    "name_kh": "ព្រហ្មញ្ញសាសនា",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Religion",
+    "code": "3",
+    "name_kh": "មិនស្គាល់",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Category_of_site",
+    "code": "1",
+    "name_kh": "ប្រាសាទបុរាណ",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Category_of_site",
+    "code": "2",
+    "name_kh": "ទួលបុរាណ",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Category_of_site",
+    "code": "3",
+    "name_kh": "ប្រព័ន្ធធារាសាស្ត្របុរាណ",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Category_of_site",
+    "code": "4",
+    "name_kh": "គមនាគមន៍បុរាណ",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Category_of_site",
+    "code": "5",
+    "name_kh": "ស្ថានីយឧស្សាហកម្មបុរាណ",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Category_of_site",
+    "code": "6",
+    "name_kh": "បន្ទាយគូ ឬភូមិមូល",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Category_of_site",
+    "code": "7",
+    "name_kh": "ការដ្ឋាន​យករ៉ែបុរាណ",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Category_of_site",
+    "code": "8",
+    "name_kh": "ពើង ឬពយថ្មបុរាណ",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Category_of_site",
+    "code": "9",
+    "name_kh": "ល្អាង ឬរូងភ្នំបុរាណ",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Category_of_site",
+    "code": "10",
+    "name_kh": "បេតិកភណ្ឌក្រោមទឹក",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Category_of_site",
+    "code": "11",
+    "name_kh": "ផ្សេងៗ",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "1.1",
+    "name_kh": "ប្រាសាទមានរូបរាង",
+    "name_en": "",
+    "parent_code": "1",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "1.2",
+    "name_kh": "ប្រាសាទបាក់បែក ឬគ្រឹះប្រសាទ",
+    "name_en": "",
+    "parent_code": "1",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "2.1",
+    "name_kh": "ទួលកប់សព",
+    "name_en": "",
+    "parent_code": "2",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "2.2",
+    "name_kh": "ទួលអ្នកតា (ទីសក្ការបូជា)",
+    "name_en": "",
+    "parent_code": "2",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "2.3",
+    "name_kh": "ទួលមនុស្សរស់នៅ (មានសំណល់របស់ប្រើប្រាស់របស់មនុស្សសម័យបុរាណ)",
+    "name_en": "",
+    "parent_code": "2",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "2.4",
+    "name_kh": "ទួលមានសំណង់បុរាណពីលើ(ផ្ទះ វត្ត ព្រះវិហារ កុដិ ចេតិយ...)",
+    "name_en": "",
+    "parent_code": "2",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "3.1",
+    "name_kh": "ព្រែកជីកបុរាណ",
+    "name_en": "",
+    "parent_code": "3",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "3.2",
+    "name_kh": "បារាយណ៍",
+    "name_en": "",
+    "parent_code": "3",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "3.3",
+    "name_kh": "ស្រះបុរាណ",
+    "name_en": "",
+    "parent_code": "3",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "3.4",
+    "name_kh": "ត្រពាំងបុរាណ",
+    "name_en": "",
+    "parent_code": "3",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "3.5",
+    "name_kh": "ទំនប់បុរាណ",
+    "name_en": "",
+    "parent_code": "3",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "3.6",
+    "name_kh": "ផ្សេងៗ(ល្បើក រហាល កញ្ចន់ ប្រឡាយ...)",
+    "name_en": "",
+    "parent_code": "3",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "4.1",
+    "name_kh": "ផ្លូវបុរាណ",
+    "name_en": "",
+    "parent_code": "4",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "4.2",
+    "name_kh": "ស្ពានបុរាណ",
+    "name_en": "",
+    "parent_code": "4",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "5.1",
+    "name_kh": "ឡដុតកុលាលភាជន៍",
+    "name_en": "",
+    "parent_code": "5",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "5.2",
+    "name_kh": "ឡស្លលោហៈ",
+    "name_en": "",
+    "parent_code": "5",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "5.3",
+    "name_kh": "ឡដុតកំបោរ",
+    "name_en": "",
+    "parent_code": "5",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "6",
+    "name_kh": "ភូមិមូលបុរាណ",
+    "name_en": "",
+    "parent_code": "6",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "7.1",
+    "name_kh": "ការដ្ឋាន​យកថ្មភក់បុរាណ",
+    "name_en": "",
+    "parent_code": "7",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "7.2",
+    "name_kh": "ការដ្ឋាន​យកថ្មបាយក្រៀមបុរាណ",
+    "name_en": "",
+    "parent_code": "7",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "7.3",
+    "name_kh": "ការដ្ឋាន​យកលោហ:បុរាណ",
+    "name_en": "",
+    "parent_code": "7",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "8.1",
+    "name_kh": "ពើង​មានគំនូរបុរេប្រវត្តិសាស្រ្ដ",
+    "name_en": "",
+    "parent_code": "8",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "8.2",
+    "name_kh": "ពើងផ្ទាំងថ្មមានចម្លាក់",
+    "name_en": "",
+    "parent_code": "8",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "8.3",
+    "name_kh": "ពើងកប់សព",
+    "name_en": "",
+    "parent_code": "8",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "8.4",
+    "name_kh": "ពើងទីសក្ការ:បូជា",
+    "name_en": "",
+    "parent_code": "8",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "9.1",
+    "name_kh": "ល្អាងជាទីជម្រករបស់មនុស្ស",
+    "name_en": "",
+    "parent_code": "9",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "9.2",
+    "name_kh": "ល្អាងជាកន្លែងកប់សព",
+    "name_en": "",
+    "parent_code": "9",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "9.3",
+    "name_kh": "ល្អាងជាទីសក្ការ:បូជា",
+    "name_en": "",
+    "parent_code": "9",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "10",
+    "name_kh": "បេតិកភណ្ឌក្រោមទឹក",
+    "name_en": "",
+    "parent_code": "10",
+    "is_active": true
+  },
+  {
+    "group": "Type_of_site",
+    "code": "11",
+    "name_kh": "ផ្សេងៗ (ថ្មគោល, ផូស៊ីល...)",
+    "name_en": "",
+    "parent_code": "11",
+    "is_active": true
+  },
+  {
+    "group": "Period",
+    "code": "1",
+    "name_kh": "សម័យបុរេប្រវត្តិ",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Period",
+    "code": "2",
+    "name_kh": "សម័យមុនអង្គរ",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Period",
+    "code": "3",
+    "name_kh": "សម័យអង្គរ",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Period",
+    "code": "4",
+    "name_kh": "សម័យក្រោយអង្គរ",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Period",
+    "code": "5",
+    "name_kh": "សម័យកណ្ដាល",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Period",
+    "code": "6",
+    "name_kh": "សម័យថ្មី",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Period",
+    "code": "7",
+    "name_kh": "មិនស្គាល់",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Style",
+    "code": "1",
+    "name_kh": "បាយ័ន",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Style",
+    "code": "2",
+    "name_kh": "អង្គរវត្ត",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Style",
+    "code": "3",
+    "name_kh": "បាភួន",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Style",
+    "code": "4",
+    "name_kh": "ឃ្លាំង",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Style",
+    "code": "5",
+    "name_kh": "បន្ទាយស្រី",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Style",
+    "code": "6",
+    "name_kh": "ប្រែរូប",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Style",
+    "code": "7",
+    "name_kh": "កោះកេរ",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Style",
+    "code": "8",
+    "name_kh": "បាខែង",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Style",
+    "code": "9",
+    "name_kh": "ព្រះគោ",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Style",
+    "code": "10",
+    "name_kh": "គូលែន",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Style",
+    "code": "11",
+    "name_kh": "កំពង់ព្រះ",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Style",
+    "code": "12",
+    "name_kh": "ព្រៃក្មេង",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Style",
+    "code": "13",
+    "name_kh": "សំបូរព្រៃគុក",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Style",
+    "code": "14",
+    "name_kh": "ភ្នំដា",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Style",
+    "code": "15",
+    "name_kh": "ពុំស្គាល់",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Site_medium",
+    "code": "1",
+    "name_kh": "ឥដ្ឋ",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Site_medium",
+    "code": "2",
+    "name_kh": "ថ្មភក់",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Site_medium",
+    "code": "3",
+    "name_kh": "ថ្មបាយក្រៀម",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Site_medium",
+    "code": "4",
+    "name_kh": "ពុំស្គាល់",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Site_Remark",
+    "code": "1",
+    "name_kh": "សល់ត្រឹមខឿន",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Site_Remark",
+    "code": "2",
+    "name_kh": "ខឿនដល់ស៊ុំទ្វារ",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  },
+  {
+    "group": "Site_Remark",
+    "code": "3",
+    "name_kh": "ស៊ុំទ្វារដល់ដំបូល",
+    "name_en": "",
+    "parent_code": null,
+    "is_active": true
+  }
+]

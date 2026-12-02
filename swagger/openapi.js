@@ -22,6 +22,7 @@ const openapi = {
     { name: "Historical Sites" },
     { name: "Lost Artifacts" },
     { name: "Users" },
+    { name: "Organization Units" },
   ],
   components: {
     securitySchemes: {
@@ -606,6 +607,153 @@ openapi.paths["/users/{id}/status"] = {
       "409": { description: "Cannot deactivate the last active Administrator." },
     },
   },
+};
+
+// ==========================================
+// Organization Units Management APIs
+// Administrator access required
+// ==========================================
+
+openapi.paths["/organization-units"] = {
+  get: {
+    tags: ["Organization Units"],
+    summary: "List and search organizational units",
+    description: "Returns active organizational units by default. Administrator access required.",
+    security: [{ BearerAuth: [] }],
+    parameters: [
+      {
+        name: "includeInactive",
+        in: "query",
+        schema: { type: "boolean", default: false },
+        description: "Set true to include inactive units."
+      },
+      {
+        name: "unitType",
+        in: "query",
+        schema: { type: "string" },
+        description: "Filter by organizational unit type."
+      },
+      {
+        name: "parentUnit",
+        in: "query",
+        schema: { type: "string" },
+        description: "Filter by parent unit ID. Use 'null' for top-level units."
+      },
+      {
+        name: "search",
+        in: "query",
+        schema: { type: "string" },
+        description: "Search by code, English name, Khmer name, or unit type."
+      }
+    ],
+    responses: standardResponses
+  },
+
+  post: {
+    tags: ["Organization Units"],
+    summary: "Create an organizational unit",
+    description: "Administrator access required.",
+    security: [{ BearerAuth: [] }],
+    requestBody: jsonBody({
+      type: "object",
+      required: ["code", "name_en", "unitType"],
+      properties: {
+        code: { type: "string", example: "GDA" },
+        name_en: { type: "string", example: "General Department of Heritage" },
+        name_km: { type: "string", example: "អគ្គនាយកដ្ឋានបេតិកភណ្ឌ" },
+        unitType: { type: "string", example: "general_department" },
+        parentUnit: {
+          type: "string",
+          nullable: true,
+          description: "Parent organizational unit ID."
+        },
+        description: { type: "string" },
+        sortOrder: { type: "integer", minimum: 0, default: 0 }
+      }
+    }),
+    responses: {
+      ...standardResponses,
+      "201": { description: "Organization unit created successfully." },
+      "409": { description: "Organization unit code already exists." }
+    }
+  }
+};
+
+openapi.paths["/organization-units/{id}"] = {
+  parameters: [
+    {
+      name: "id",
+      in: "path",
+      required: true,
+      schema: { type: "string" },
+      description: "Organization unit ID."
+    }
+  ],
+
+  get: {
+    tags: ["Organization Units"],
+    summary: "Get an organizational unit by ID",
+    security: [{ BearerAuth: [] }],
+    responses: standardResponses
+  },
+
+  patch: {
+    tags: ["Organization Units"],
+    summary: "Update an organizational unit",
+    description: "Only supplied fields will be updated. Administrator access required.",
+    security: [{ BearerAuth: [] }],
+    requestBody: jsonBody({
+      type: "object",
+      properties: {
+        code: { type: "string" },
+        name_en: { type: "string" },
+        name_km: { type: "string" },
+        unitType: { type: "string" },
+        parentUnit: {
+          type: "string",
+          nullable: true
+        },
+        description: { type: "string" },
+        sortOrder: { type: "integer", minimum: 0 }
+      }
+    }),
+    responses: {
+      ...standardResponses,
+      "409": { description: "Organization unit code already exists." }
+    }
+  }
+};
+
+openapi.paths["/organization-units/{id}/status"] = {
+  parameters: [
+    {
+      name: "id",
+      in: "path",
+      required: true,
+      schema: { type: "string" },
+      description: "Organization unit ID."
+    }
+  ],
+
+  patch: {
+    tags: ["Organization Units"],
+    summary: "Activate or deactivate an organizational unit",
+    description: "Cannot deactivate a unit that has active child units or assigned users.",
+    security: [{ BearerAuth: [] }],
+    requestBody: jsonBody({
+      type: "object",
+      required: ["isActive"],
+      properties: {
+        isActive: { type: "boolean", example: true }
+      }
+    }),
+    responses: {
+      ...standardResponses,
+      "409": {
+        description: "Cannot deactivate a unit with active child units or assigned users."
+      }
+    }
+  }
 };
 
 module.exports = openapi;

@@ -65,7 +65,25 @@ const mediaSchema = new mongoose.Schema(
       ],
       default: "other"
     },
-
+    access_level: {
+        type: String,
+        enum: ["public", "restricted"],
+        default: "restricted"
+    },
+    publication_status: {
+        type: String,
+        enum: ["pending", "approved", "rejected"],
+        default: "pending"
+    },
+    published_at: {
+        type: Date,
+        default: null
+    },
+    published_by: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Users",
+        default: null
+    },
     // MIME type, e.g. image/jpeg, video/mp4
     mime_type: {
       type: String
@@ -113,6 +131,102 @@ const mediaSchema = new mongoose.Schema(
 // ==========================================
 // 2. HISTORICAL SITE MAIN SCHEMA
 // ==========================================
+
+// ==========================================
+// WORKFLOW SUB-SCHEMA
+// ==========================================
+
+const workflowSchema = new mongoose.Schema(
+  {
+    status: {
+      type: String,
+      enum: [
+        "draft",
+        "submitted",
+        "under_review",
+        "changes_requested",
+        "approved",
+        "admin_returned",
+        "archived"
+      ],
+      default: "draft",
+      index: true
+    },
+
+    submitted_by: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Users",
+      default: null
+    },
+
+    submitted_at: {
+      type: Date,
+      default: null
+    },
+
+    reviewed_by: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Users",
+      default: null
+    },
+
+    reviewed_at: {
+      type: Date,
+      default: null
+    },
+
+    approved_by: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Users",
+      default: null
+    },
+
+    approved_at: {
+      type: Date,
+      default: null
+    },
+
+    returned_by: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Users",
+      default: null
+    },
+
+    returned_at: {
+      type: Date,
+      default: null
+    },
+
+    return_reason: {
+      type: String,
+      default: ""
+    },
+
+    reopened_by: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Users",
+      default: null
+    },
+
+    reopened_at: {
+      type: Date,
+      default: null
+    },
+
+    assigned_registrar: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Users",
+      default: null
+    },
+
+    assigned_reviewer: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Users",
+      default: null
+    }
+  },
+  { _id: false }
+);
 
 const historicSiteSchema = new mongoose.Schema({
 
@@ -206,8 +320,9 @@ const historicSiteSchema = new mongoose.Schema({
   },
 
   site_medium: {
-    type: String
-  },
+  type: [String],
+  default: []
+},
 
   site_medium_Description: {
     type: String
@@ -345,6 +460,15 @@ const historicSiteSchema = new mongoose.Schema({
   media: {
     type: [mediaSchema],
     default: []
+  },
+
+  // ----------------------------------------
+  // J. Record submission and approval workflow
+  // ----------------------------------------
+
+  workflow: {
+    type: workflowSchema,
+    default: () => ({})
   },
 
 

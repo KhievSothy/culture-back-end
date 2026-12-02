@@ -7,6 +7,7 @@ require("dotenv").config();
 const ALLOWED_ROLES = [
   "registrar",
   "reviewer",
+  "approver",
   "administrator",
   "management",
 ];

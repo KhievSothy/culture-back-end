@@ -1,5 +1,6 @@
 
 const SiteModel = require("../models/site.js");
+const SiteWorkflowHistory = require("../models/siteWorkflowHistory.js");
 const asyncHandler = require("express-async-handler");
 const fs = require("fs");
 const path = require("path");
@@ -10,7 +11,27 @@ const fsPromises = fs.promises;
 const UPLOAD_ROOT = path.resolve(
   process.env.UPLOAD_ROOT || path.join(process.cwd(), "uploads")
 );
+// ==========================================
+// NORMALIZE SITE MEDIUM
+// Supports both legacy string and new array
+// ==========================================
 
+const normalizeSiteMedium = (value) => {
+  if (Array.isArray(value)) {
+    return [...new Set(
+      value
+        .filter(item => typeof item === "string")
+        .map(item => item.trim())
+        .filter(Boolean)
+    )];
+  }
+
+  if (typeof value === "string" && value.trim()) {
+    return [value.trim()];
+  }
+
+  return [];
+};
 
 // ==========================================
 // 1. SAFE FILE PATH HELPER
@@ -72,7 +93,13 @@ const removeMediaFile = async (relativePath) => {
 // ==========================================
 
 const createSite = asyncHandler(async (req, res) => {
-  const site = new SiteModel(req.body);
+  const payload = { ...req.body };
+
+  if (Object.prototype.hasOwnProperty.call(payload, "site_medium")) {
+    payload.site_medium = normalizeSiteMedium(payload.site_medium);
+  }
+
+  const site = new SiteModel(payload);
 
   const result = await site.save();
 
@@ -128,9 +155,15 @@ const getEnabledSites = asyncHandler(async (req, res) => {
 // ==========================================
 
 const updateSiteById = asyncHandler(async (req, res) => {
+  const payload = { ...req.body };
+
+  if (Object.prototype.hasOwnProperty.call(payload, "site_medium")) {
+    payload.site_medium = normalizeSiteMedium(payload.site_medium);
+  }
+
   const result = await SiteModel.findByIdAndUpdate(
     req.params.id,
-    req.body,
+    { $set: payload },
     {
       new: true,
       runValidators: true
@@ -332,7 +365,80 @@ const deleteSitebyId = asyncHandler(async (req, res) => {
     message: "Historical site and associated media deleted successfully"
   });
 });
+// ==========================================
+// 12. START SITE REVIEW
+// ==========================================
 
+const startSiteReview = asyncHandler(async (req, res) => {
+  const user = req.user;
+  const site = req.site;
+
+  // Only reviewers and administrators can start a review
+  if (!["reviewer", "administrator"].includes(user.role)) {
+    return res.status(403).json({
+      message: "Only reviewers and administrators can start a review"
+    });
+  }
+
+  if (!site) {
+    return res.status(404).json({
+      message: "Historical site not found"
+    });
+  }
+
+  // The record must have been submitted
+  if (site.workflow?.status !== "submitted") {
+    return res.status(400).json({
+      message: "Only submitted records can enter the review process",
+      current_status: site.workflow?.status || "legacy"
+    });
+  }
+
+  const now = new Date();
+
+  // Atomic update: only one request can change submitted to under_review
+  const updatedSite = await SiteModel.findOneAndUpdate(
+    {
+      _id: site._id,
+      "workflow.status": "submitted"
+    },
+    {
+      $set: {
+        "workflow.status": "under_review",
+        "workflow.reviewed_by": user._id,
+        "workflow.reviewed_at": now
+      }
+    },
+    {
+      new: true,
+      runValidators: true
+    }
+  );
+
+  if (!updatedSite) {
+    return res.status(409).json({
+      message: "This record has already been taken for review or its status has changed"
+    });
+  }
+
+  // Record the action in workflow history
+  await SiteWorkflowHistory.create({
+    site: updatedSite._id,
+    site_number: updatedSite.site_number || "",
+    province: updatedSite.province || "",
+    action: "review_started",
+    performed_by: user._id,
+    performed_by_role: user.role,
+    from_status: "submitted",
+    to_status: "under_review",
+    reason: "Review started"
+  });
+
+  return res.status(200).json({
+    message: "Review started successfully",
+    site: updatedSite
+  });
+});
 
 // ==========================================
 // 12. EXPORT FUNCTIONS
@@ -347,5 +453,6 @@ module.exports = {
   updateSiteById,
   uploadMedia,
   deleteMedia,
-  setCoverMedia
+  setCoverMedia,
+  startSiteReview
 };

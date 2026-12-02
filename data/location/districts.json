@@ -1,0 +1,1682 @@
+[
+  {
+    "code": "0102",
+    "name_kh": "មង្គលបូរី",
+    "name_en": "Mangkul Bourei",
+    "parent_code": "01",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0103",
+    "name_kh": "ភ្នំស្រុក",
+    "name_en": "Phnum Srok",
+    "parent_code": "01",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0104",
+    "name_kh": "ព្រះនេត្រព្រះ",
+    "name_en": "Preah Net Preah",
+    "parent_code": "01",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0105",
+    "name_kh": "អូរជ្រៅ",
+    "name_en": "Ou Chrov",
+    "parent_code": "01",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0106",
+    "name_kh": "សិរីសោភ័ណ",
+    "name_en": "Serei Saophoan",
+    "parent_code": "01",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0107",
+    "name_kh": "ថ្មពួក",
+    "name_en": "Thma Puok",
+    "parent_code": "01",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0108",
+    "name_kh": "ស្វាយចេក",
+    "name_en": "Svay Chek",
+    "parent_code": "01",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0109",
+    "name_kh": "ម៉ាឡៃ",
+    "name_en": "Malai",
+    "parent_code": "01",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0110",
+    "name_kh": "ប៉ោយប៉ែត",
+    "name_en": "Paoy Paet",
+    "parent_code": "01",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0201",
+    "name_kh": "បាណន់",
+    "name_en": "Banan",
+    "parent_code": "02",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0202",
+    "name_kh": "ថ្មគោល",
+    "name_en": "Thma Koul",
+    "parent_code": "02",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0203",
+    "name_kh": "បាត់ដំបង",
+    "name_en": "Battambang",
+    "parent_code": "02",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0204",
+    "name_kh": "បវេល",
+    "name_en": "Bavel",
+    "parent_code": "02",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0205",
+    "name_kh": "ឯកភ្នំ",
+    "name_en": "Aek Phnum",
+    "parent_code": "02",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0206",
+    "name_kh": "មោងឫស្សី",
+    "name_en": "Moung Ruessei",
+    "parent_code": "02",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0207",
+    "name_kh": "រតនមណ្ឌល",
+    "name_en": "Rotaknak Mundul",
+    "parent_code": "02",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0208",
+    "name_kh": "សង្កែ",
+    "name_en": "Sangkae",
+    "parent_code": "02",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0209",
+    "name_kh": "សំឡូត",
+    "name_en": "Samlout",
+    "parent_code": "02",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0210",
+    "name_kh": "សំពៅលូន",
+    "name_en": "Sampov Lun",
+    "parent_code": "02",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0211",
+    "name_kh": "ភ្នំព្រឹក",
+    "name_en": "Phnum Proek",
+    "parent_code": "02",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0212",
+    "name_kh": "កំរៀង",
+    "name_en": "Kamrieng",
+    "parent_code": "02",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0213",
+    "name_kh": "គាស់ក្រឡ",
+    "name_en": "Koas Krala",
+    "parent_code": "02",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0214",
+    "name_kh": "រុក្ខគិរី",
+    "name_en": "Rukh Kiri",
+    "parent_code": "02",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0301",
+    "name_kh": "បាធាយ",
+    "name_en": "Batheay",
+    "parent_code": "03",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0302",
+    "name_kh": "ចំការលើ",
+    "name_en": "Chamkar Leu",
+    "parent_code": "03",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0303",
+    "name_kh": "ជើងព្រៃ",
+    "name_en": "Cheung Prey",
+    "parent_code": "03",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0305",
+    "name_kh": "កំពង់ចាម",
+    "name_en": "Kampong Cham",
+    "parent_code": "03",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0306",
+    "name_kh": "កំពង់សៀម",
+    "name_en": "Kampong Siem",
+    "parent_code": "03",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0307",
+    "name_kh": "កងមាស",
+    "name_en": "Kang Meas",
+    "parent_code": "03",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0308",
+    "name_kh": "កោះសូទិន",
+    "name_en": "Kaoh Soutin",
+    "parent_code": "03",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0313",
+    "name_kh": "ព្រៃឈរ",
+    "name_en": "Prey Chhor",
+    "parent_code": "03",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0314",
+    "name_kh": "ស្រីសន្ធរ",
+    "name_en": "Srei Santhor",
+    "parent_code": "03",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0315",
+    "name_kh": "ស្ទឹងត្រង់",
+    "name_en": "Stueng Trang",
+    "parent_code": "03",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0401",
+    "name_kh": "បរិបូណ៌",
+    "name_en": "Baribour",
+    "parent_code": "04",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0402",
+    "name_kh": "ជលគីរី",
+    "name_en": "Chul Kiri",
+    "parent_code": "04",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0403",
+    "name_kh": "កំពង់ឆ្នាំង",
+    "name_en": "Kampong Chhnang",
+    "parent_code": "04",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0404",
+    "name_kh": "កំពង់លែង",
+    "name_en": "Kampong Leaeng",
+    "parent_code": "04",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0405",
+    "name_kh": "កំពង់ត្រឡាច",
+    "name_en": "Kampong Tralach",
+    "parent_code": "04",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0406",
+    "name_kh": "រលាប្អៀរ",
+    "name_en": "Rolea B'ier",
+    "parent_code": "04",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0407",
+    "name_kh": "សាមគ្គីមានជ័យ",
+    "name_en": "Sammeakki Mean Chey",
+    "parent_code": "04",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0408",
+    "name_kh": "ទឹកផុស",
+    "name_en": "Tuek Phos",
+    "parent_code": "04",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0501",
+    "name_kh": "បរសេដ្ឋ",
+    "name_en": "Basaed",
+    "parent_code": "05",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0502",
+    "name_kh": "ច្បារមន",
+    "name_en": "Chbar Mon",
+    "parent_code": "05",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0503",
+    "name_kh": "គងពិសី",
+    "name_en": "Kong Pisei",
+    "parent_code": "05",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0504",
+    "name_kh": "ឱរ៉ាល់",
+    "name_en": "Aoral",
+    "parent_code": "05",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0506",
+    "name_kh": "ភ្នំស្រួច",
+    "name_en": "Phnum Sruoch",
+    "parent_code": "05",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0507",
+    "name_kh": "សំរោងទង",
+    "name_en": "Samraong Tong",
+    "parent_code": "05",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0508",
+    "name_kh": "ថ្ពង",
+    "name_en": "Thpong",
+    "parent_code": "05",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0509",
+    "name_kh": "ឧដុង្គម៉ែជ័យ",
+    "name_en": "Odong Mae Chey",
+    "parent_code": "05",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0601",
+    "name_kh": "បារាយណ៍",
+    "name_en": "Baray",
+    "parent_code": "06",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0510",
+    "name_kh": "សាមគ្គីមុនីជ័យ",
+    "name_en": "Sammeakki Muni Chey",
+    "parent_code": "05",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0602",
+    "name_kh": "កំពង់ស្វាយ",
+    "name_en": "Kampong Svay",
+    "parent_code": "06",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0603",
+    "name_kh": "ស្ទឹងសែន",
+    "name_en": "Stueng Saen",
+    "parent_code": "06",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0604",
+    "name_kh": "ប្រាសាទបល្ល័ង្គ",
+    "name_en": "Prasat Ballang",
+    "parent_code": "06",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0605",
+    "name_kh": "ប្រាសាទសំបូរ",
+    "name_en": "Prasat Sambour",
+    "parent_code": "06",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0606",
+    "name_kh": "សណ្ដាន់",
+    "name_en": "Sandan",
+    "parent_code": "06",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0607",
+    "name_kh": "សន្ទុក",
+    "name_en": "Santuk",
+    "parent_code": "06",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0608",
+    "name_kh": "ស្ទោង",
+    "name_en": "Stoung",
+    "parent_code": "06",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0609",
+    "name_kh": "តាំងគោក",
+    "name_en": "Tang Kouk",
+    "parent_code": "06",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0701",
+    "name_kh": "អង្គរជ័យ",
+    "name_en": "Angkor Chey",
+    "parent_code": "07",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0702",
+    "name_kh": "បន្ទាយមាស",
+    "name_en": "Banteay Meas",
+    "parent_code": "07",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0703",
+    "name_kh": "ឈូក",
+    "name_en": "Chhuk",
+    "parent_code": "07",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0704",
+    "name_kh": "ជុំគិរី",
+    "name_en": "Chum Kiri",
+    "parent_code": "07",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0705",
+    "name_kh": "ដងទង់",
+    "name_en": "Dang Tung",
+    "parent_code": "07",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0706",
+    "name_kh": "កំពង់ត្រាច",
+    "name_en": "Kampong Trach",
+    "parent_code": "07",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0707",
+    "name_kh": "ទឹកឈូ",
+    "name_en": "Tuek Chhu",
+    "parent_code": "07",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0708",
+    "name_kh": "កំពត",
+    "name_en": "Kampot",
+    "parent_code": "07",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0709",
+    "name_kh": "បូកគោ",
+    "name_en": "Bouk Kou",
+    "parent_code": "07",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0801",
+    "name_kh": "កណ្ដាលស្ទឹង",
+    "name_en": "Kandal Stueng",
+    "parent_code": "08",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0802",
+    "name_kh": "កៀនស្វាយ",
+    "name_en": "Kien Svay",
+    "parent_code": "08",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0803",
+    "name_kh": "ខ្សាច់កណ្ដាល",
+    "name_en": "Khsach Kandal",
+    "parent_code": "08",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0804",
+    "name_kh": "កោះធំ",
+    "name_en": "Kaoh Thum",
+    "parent_code": "08",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0805",
+    "name_kh": "លើកដែក",
+    "name_en": "Leuk Daek",
+    "parent_code": "08",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0806",
+    "name_kh": "ល្វាឯម",
+    "name_en": "Lvea Aem",
+    "parent_code": "08",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0807",
+    "name_kh": "មុខកំពូល",
+    "name_en": "Mukh Kampul",
+    "parent_code": "08",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0808",
+    "name_kh": "អង្គស្នួល",
+    "name_en": "Angk Snuol",
+    "parent_code": "08",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0809",
+    "name_kh": "ពញាឮ",
+    "name_en": "Ponhea Lueu",
+    "parent_code": "08",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0810",
+    "name_kh": "ស្អាង",
+    "name_en": "S'ang",
+    "parent_code": "08",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0811",
+    "name_kh": "តាខ្មៅ",
+    "name_en": "Ta Khmau",
+    "parent_code": "08",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0812",
+    "name_kh": "សំពៅពូន",
+    "name_en": "Sampov Pun",
+    "parent_code": "08",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0813",
+    "name_kh": "អរិយក្សត្រ",
+    "name_en": "Akrey Ksat",
+    "parent_code": "08",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0901",
+    "name_kh": "បុទុមសាគរ",
+    "name_en": "Botum Sakor",
+    "parent_code": "09",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0902",
+    "name_kh": "គិរីសាគរ",
+    "name_en": "Kiri Sakor",
+    "parent_code": "09",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0903",
+    "name_kh": "កោះកុង",
+    "name_en": "Kaoh Kong",
+    "parent_code": "09",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0904",
+    "name_kh": "ខេមរភូមិន្ទ",
+    "name_en": "Khemmeakrakphumin",
+    "parent_code": "09",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0905",
+    "name_kh": "មណ្ឌលសីមា",
+    "name_en": "Mundul Seima",
+    "parent_code": "09",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0906",
+    "name_kh": "ស្រែ អំបិល",
+    "name_en": "Srae Ambel",
+    "parent_code": "09",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "0907",
+    "name_kh": "ថ្មបាំង",
+    "name_en": "Thma Bang",
+    "parent_code": "09",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1001",
+    "name_kh": "ឆ្លូង",
+    "name_en": "Chhloung",
+    "parent_code": "10",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1002",
+    "name_kh": "ក្រចេះ",
+    "name_en": "Kracheh",
+    "parent_code": "10",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1003",
+    "name_kh": "ព្រែកប្រសព្វ",
+    "name_en": "Preaek Prasab",
+    "parent_code": "10",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1004",
+    "name_kh": "សំបូរ",
+    "name_en": "Sambour",
+    "parent_code": "10",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1005",
+    "name_kh": "ស្នួល",
+    "name_en": "Snuol",
+    "parent_code": "10",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1006",
+    "name_kh": "ចិត្របុរី",
+    "name_en": "Chet Borei",
+    "parent_code": "10",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1007",
+    "name_kh": "អូរគ្រៀងសែនជ័យ",
+    "name_en": "Ou Krieng Saen Chey",
+    "parent_code": "10",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1101",
+    "name_kh": "កែវសីមា",
+    "name_en": "Kaev Seima",
+    "parent_code": "11",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1102",
+    "name_kh": "កោះញែក",
+    "name_en": "Kaoh Nheaek",
+    "parent_code": "11",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1103",
+    "name_kh": "អូររាំង",
+    "name_en": "Ou Reang",
+    "parent_code": "11",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1104",
+    "name_kh": "ពេជ្រាដា",
+    "name_en": "Pechreada",
+    "parent_code": "11",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1105",
+    "name_kh": "សែនមនោរម្យ",
+    "name_en": "Saen Meaknourum",
+    "parent_code": "11",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1201",
+    "name_kh": "ចំការមន",
+    "name_en": "Chamkar Mon",
+    "parent_code": "12",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1202",
+    "name_kh": "ដូនពេញ",
+    "name_en": "Doun Penh",
+    "parent_code": "12",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1203",
+    "name_kh": "៧មករា",
+    "name_en": "Prampir Meakkakra",
+    "parent_code": "12",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1204",
+    "name_kh": "ទួលគោក",
+    "name_en": "Tuol Kouk",
+    "parent_code": "12",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1205",
+    "name_kh": "ដង្កោ",
+    "name_en": "Dangkao",
+    "parent_code": "12",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1206",
+    "name_kh": "មានជ័យ",
+    "name_en": "Mean Chey",
+    "parent_code": "12",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1207",
+    "name_kh": "ឫស្សីកែវ",
+    "name_en": "Russey Keo",
+    "parent_code": "12",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1208",
+    "name_kh": "សែនសុខ",
+    "name_en": "Saen Sokh",
+    "parent_code": "12",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1209",
+    "name_kh": "ពោធិ៍សែនជ័យ",
+    "name_en": "Pou Saen Chey",
+    "parent_code": "12",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1210",
+    "name_kh": "ច្បារអំពៅ",
+    "name_en": "Chbar Ampov",
+    "parent_code": "12",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1211",
+    "name_kh": "ជ្រោយចង្វារ",
+    "name_en": "Chraoy Chongvar",
+    "parent_code": "12",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1212",
+    "name_kh": "ព្រែកព្នៅ",
+    "name_en": "Preaek Pnov",
+    "parent_code": "12",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1213",
+    "name_kh": "បឹងកេងកង",
+    "name_en": "Boeng Keng Kang",
+    "parent_code": "12",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1214",
+    "name_kh": "កំបូល",
+    "name_en": "Kamboul",
+    "parent_code": "12",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1301",
+    "name_kh": "ជ័យសែន",
+    "name_en": "Chey Saen",
+    "parent_code": "13",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1302",
+    "name_kh": "ឆែប",
+    "name_en": "Chhaeb",
+    "parent_code": "13",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1303",
+    "name_kh": "ជាំក្សាន្ដ",
+    "name_en": "Choam Ksan",
+    "parent_code": "13",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1304",
+    "name_kh": "គូលែន",
+    "name_en": "Kuleaen",
+    "parent_code": "13",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1305",
+    "name_kh": "រវៀង",
+    "name_en": "Rovieng",
+    "parent_code": "13",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1306",
+    "name_kh": "សង្គមថ្មី",
+    "name_en": "Sangkum Thmei",
+    "parent_code": "13",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1307",
+    "name_kh": "ត្បែងមានជ័យ",
+    "name_en": "Tbaeng Mean Chey",
+    "parent_code": "13",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1308",
+    "name_kh": "ព្រះវិហារ",
+    "name_en": "Preah Vihear",
+    "parent_code": "13",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1401",
+    "name_kh": "បាភ្នំ",
+    "name_en": "Ba Phnum",
+    "parent_code": "14",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1402",
+    "name_kh": "កំចាយមារ",
+    "name_en": "Kamchay Mear",
+    "parent_code": "14",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1403",
+    "name_kh": "កំពង់ត្របែក",
+    "name_en": "Kampong Trabaek",
+    "parent_code": "14",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1404",
+    "name_kh": "កញ្ជ្រៀច",
+    "name_en": "Kanhchriech",
+    "parent_code": "14",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1405",
+    "name_kh": "មេសាង",
+    "name_en": "Me Sang",
+    "parent_code": "14",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1406",
+    "name_kh": "ពាមជរ",
+    "name_en": "Peam Chor",
+    "parent_code": "14",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1407",
+    "name_kh": "ពាមរក៍",
+    "name_en": "Peam Ro",
+    "parent_code": "14",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1408",
+    "name_kh": "ពារាំង",
+    "name_en": "Pea Reang",
+    "parent_code": "14",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1409",
+    "name_kh": "ព្រះស្ដេច",
+    "name_en": "Preah Sdach",
+    "parent_code": "14",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1410",
+    "name_kh": "ព្រៃវែង",
+    "name_en": "Prey Veng",
+    "parent_code": "14",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1411",
+    "name_kh": "ពោធិ៍រៀង",
+    "name_en": "Pur Rieng",
+    "parent_code": "14",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1412",
+    "name_kh": "ស៊ីធរកណ្ដាល",
+    "name_en": "Sithor Kandal",
+    "parent_code": "14",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1413",
+    "name_kh": "ស្វាយអន្ទរ",
+    "name_en": "Svay Antor",
+    "parent_code": "14",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1501",
+    "name_kh": "បាកាន",
+    "name_en": "Bakan",
+    "parent_code": "15",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1502",
+    "name_kh": "កណ្ដៀង",
+    "name_en": "Kandieng",
+    "parent_code": "15",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1503",
+    "name_kh": "ក្រគរ",
+    "name_en": "Krakor",
+    "parent_code": "15",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1504",
+    "name_kh": "ភ្នំក្រវ៉ាញ",
+    "name_en": "Phnum Kravanh",
+    "parent_code": "15",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1505",
+    "name_kh": "ពោធិ៍សាត់",
+    "name_en": "Pousat",
+    "parent_code": "15",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1506",
+    "name_kh": "វាលវែង",
+    "name_en": "Veal Veaeng",
+    "parent_code": "15",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1507",
+    "name_kh": "តាលោសែនជ័យ",
+    "name_en": "Ta Lou Soen Chey",
+    "parent_code": "15",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1601",
+    "name_kh": "អណ្ដូងមាស",
+    "name_en": "Andoung Meas",
+    "parent_code": "16",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1602",
+    "name_kh": "បានលុង",
+    "name_en": "Ban Lung",
+    "parent_code": "16",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1603",
+    "name_kh": "បរកែវ",
+    "name_en": "Bar Kaev",
+    "parent_code": "16",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1604",
+    "name_kh": "កូនមុំ",
+    "name_en": "Koun Mom",
+    "parent_code": "16",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1605",
+    "name_kh": "លំផាត់",
+    "name_en": "Lumphat",
+    "parent_code": "16",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1606",
+    "name_kh": "អូរជុំ",
+    "name_en": "Ou Chum",
+    "parent_code": "16",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1607",
+    "name_kh": "អូរយ៉ាដាវ",
+    "name_en": "Ou Ya Dav",
+    "parent_code": "16",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1608",
+    "name_kh": "តាវែង",
+    "name_en": "Ta Veaeng",
+    "parent_code": "16",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1609",
+    "name_kh": "វើនសៃ",
+    "name_en": "Veun Sai",
+    "parent_code": "16",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1701",
+    "name_kh": "អង្គរជុំ",
+    "name_en": "Angkor Chum",
+    "parent_code": "17",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1702",
+    "name_kh": "អង្គរធំ",
+    "name_en": "Angkor Thum",
+    "parent_code": "17",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1703",
+    "name_kh": "បន្ទាយស្រី",
+    "name_en": "Banteay Srei",
+    "parent_code": "17",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1704",
+    "name_kh": "ជីក្រែង",
+    "name_en": "Chi Kraeng",
+    "parent_code": "17",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1706",
+    "name_kh": "ក្រឡាញ់",
+    "name_en": "Kralanh",
+    "parent_code": "17",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1707",
+    "name_kh": "ពួក",
+    "name_en": "Puok",
+    "parent_code": "17",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1709",
+    "name_kh": "ប្រាសាទបាគង",
+    "name_en": "Prasat Bakong",
+    "parent_code": "17",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1710",
+    "name_kh": "សៀមរាប",
+    "name_en": "Siem Reab",
+    "parent_code": "17",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1711",
+    "name_kh": "សូទ្រនិគម",
+    "name_en": "Sout Nikum",
+    "parent_code": "17",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1712",
+    "name_kh": "ស្រីស្នំ",
+    "name_en": "Srei Snam",
+    "parent_code": "17",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1713",
+    "name_kh": "ស្វាយលើ",
+    "name_en": "Svay Leu",
+    "parent_code": "17",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1714",
+    "name_kh": "វ៉ារិន",
+    "name_en": "Varin",
+    "parent_code": "17",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1715",
+    "name_kh": "រុនតាឯកតេជោសែន",
+    "name_en": "Run Ta Aek Techou Saen",
+    "parent_code": "17",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1801",
+    "name_kh": "ព្រះសីហនុ",
+    "name_en": "Preah Sihanouk",
+    "parent_code": "18",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1802",
+    "name_kh": "ព្រៃនប់",
+    "name_en": "Prey Nub",
+    "parent_code": "18",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1803",
+    "name_kh": "ស្ទឹងហាវ",
+    "name_en": "Stueng Hav",
+    "parent_code": "18",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1804",
+    "name_kh": "កំពង់សីលា",
+    "name_en": "Kampong Seila",
+    "parent_code": "18",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1805",
+    "name_kh": "កោះរ៉ុង",
+    "name_en": "Kaoh Rung",
+    "parent_code": "18",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1806",
+    "name_kh": "កំពង់សោម",
+    "name_en": "Kampong Saom",
+    "parent_code": "18",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1901",
+    "name_kh": "សេសាន",
+    "name_en": "Sesan",
+    "parent_code": "19",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1902",
+    "name_kh": "សៀមបូក",
+    "name_en": "Siem Bouk",
+    "parent_code": "19",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1903",
+    "name_kh": "សៀមប៉ាង",
+    "name_en": "Siem Pang",
+    "parent_code": "19",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1904",
+    "name_kh": "ស្ទឹងត្រែង",
+    "name_en": "Stueng Traeng",
+    "parent_code": "19",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1905",
+    "name_kh": "ថាឡាបរិវ៉ាត់",
+    "name_en": "Thala Barivat",
+    "parent_code": "19",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "1906",
+    "name_kh": "បុរីអូរស្វាយសែនជ័យ",
+    "name_en": "Borei Ou Svay Senchey",
+    "parent_code": "19",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2001",
+    "name_kh": "ចន្ទ្រា",
+    "name_en": "Chantrea",
+    "parent_code": "20",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2002",
+    "name_kh": "កំពង់រោទិ៍",
+    "name_en": "Kampong Rou",
+    "parent_code": "20",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2003",
+    "name_kh": "រំដួល",
+    "name_en": "Rumduol",
+    "parent_code": "20",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2004",
+    "name_kh": "រមាសហែក",
+    "name_en": "Romeas Haek",
+    "parent_code": "20",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2005",
+    "name_kh": "ស្វាយជ្រំ",
+    "name_en": "Svay Chrum",
+    "parent_code": "20",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2006",
+    "name_kh": "ស្វាយរៀង",
+    "name_en": "Svay Rieng",
+    "parent_code": "20",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2007",
+    "name_kh": "ស្វាយទាប",
+    "name_en": "Svay Teab",
+    "parent_code": "20",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2008",
+    "name_kh": "បាវិត",
+    "name_en": "Bavet",
+    "parent_code": "20",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2101",
+    "name_kh": "អង្គរបូរី",
+    "name_en": "Angkor Borei",
+    "parent_code": "21",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2102",
+    "name_kh": "បាទី",
+    "name_en": "Bati",
+    "parent_code": "21",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2103",
+    "name_kh": "បូរីជលសារ",
+    "name_en": "Bourei Chulsar",
+    "parent_code": "21",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2104",
+    "name_kh": "គីរីវង់",
+    "name_en": "Kiri Vung",
+    "parent_code": "21",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2105",
+    "name_kh": "កោះអណ្ដែត",
+    "name_en": "Kaoh Andaet",
+    "parent_code": "21",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2106",
+    "name_kh": "ព្រៃកប្បាស",
+    "name_en": "Prey Kabbas",
+    "parent_code": "21",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2107",
+    "name_kh": "សំរោង",
+    "name_en": "Samraong",
+    "parent_code": "21",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2108",
+    "name_kh": "ដូនកែវ",
+    "name_en": "Doun Kaev",
+    "parent_code": "21",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2109",
+    "name_kh": "ត្រាំកក់",
+    "name_en": "Tram Kak",
+    "parent_code": "21",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2110",
+    "name_kh": "ទ្រាំង",
+    "name_en": "Treang",
+    "parent_code": "21",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2201",
+    "name_kh": "អន្លង់វែង",
+    "name_en": "Anlung Veaeng",
+    "parent_code": "22",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2202",
+    "name_kh": "បន្ទាយអំពិល",
+    "name_en": "Banteay Ampil",
+    "parent_code": "22",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2203",
+    "name_kh": "ចុងកាល់",
+    "name_en": "Chong Kal",
+    "parent_code": "22",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2204",
+    "name_kh": "សំរោង",
+    "name_en": "Samraong",
+    "parent_code": "22",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2205",
+    "name_kh": "ត្រពាំងប្រាសាទ",
+    "name_en": "Trapeang Prasat",
+    "parent_code": "22",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2301",
+    "name_kh": "ដំណាក់ចង្អើរ",
+    "name_en": "Damnak Chang'aeu",
+    "parent_code": "23",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2302",
+    "name_kh": "កែប",
+    "name_en": "Kaeb",
+    "parent_code": "23",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2401",
+    "name_kh": "ប៉ៃលិន",
+    "name_en": "Pailin",
+    "parent_code": "24",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2402",
+    "name_kh": "សាលាក្រៅ",
+    "name_en": "Sala Krau",
+    "parent_code": "24",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2501",
+    "name_kh": "តំបែរ",
+    "name_en": "Dambae",
+    "parent_code": "25",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2502",
+    "name_kh": "ក្រូចឆ្មារ",
+    "name_en": "Krouch Chhmar",
+    "parent_code": "25",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2503",
+    "name_kh": "មេមត់",
+    "name_en": "Memut",
+    "parent_code": "25",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2504",
+    "name_kh": "អូររាំងឪ",
+    "name_en": "Ou Reang Ov",
+    "parent_code": "25",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2505",
+    "name_kh": "ពញាក្រែក",
+    "name_en": "Ponhea Kraek",
+    "parent_code": "25",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2506",
+    "name_kh": "សួង",
+    "name_en": "Suong",
+    "parent_code": "25",
+    "level": "district",
+    "is_active": true
+  },
+  {
+    "code": "2507",
+    "name_kh": "ត្បូងឃ្មុំ",
+    "name_en": "Tboung Khmum",
+    "parent_code": "25",
+    "level": "district",
+    "is_active": true
+  }
+]

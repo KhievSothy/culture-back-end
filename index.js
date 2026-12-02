@@ -24,6 +24,9 @@ const {
 const dbConnect = require("./src/db/db.js");
 const userRouter = require("./src/routes/user.js");
 const provinceRouter = require("./src/routes/province.js");
+const referenceDataRouter = require("./src/routes/referenceData.js");
+const locationRouter = require("./src/routes/location.js");
+const organizationUnitRouter = require("./src/routes/organizationUnit.js");
 const siteRouter = require("./src/routes/site.js");
 const artRouter = require("./src/routes/artifact.js");
 const lostRouter = require("./src/routes/lost_artifact.js");
@@ -48,6 +51,7 @@ app.use(bodyParser.json());
 const allowedOrigins = [
   "http://localhost",
   "http://localhost:8080",
+  "http://localhost:8085",
   "https://cambodiaculturalheritage.netlify.app",
   "http://localhost:3000",
   "https://api.cchc.dev",
@@ -73,6 +77,9 @@ app.use(catchInterceptor(30 * 60));
 app.use(invalidateInterceptor);
 app.use("/users", passport.authenticate("jwt", { session: false }), userRouter);
 app.use("/provinces", passport.authenticate("jwt", { session: false }), provinceRouter);
+app.use("/reference-data", passport.authenticate("jwt", { session: false }), referenceDataRouter);
+app.use("/locations", passport.authenticate("jwt", { session: false }), locationRouter);
+app.use("/organization-units", passport.authenticate("jwt", { session: false }), organizationUnitRouter);
 app.use("/artifacts", passport.authenticate("jwt", { session: false }), artRouter);
 app.use("/sites", siteRouter);
 app.use("/lost_artifacts", lostRouter);

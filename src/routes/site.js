@@ -11,7 +11,8 @@ const {
   uploadMedia,
   deleteMedia,
   setCoverMedia,
-  getEnabledSites
+  getEnabledSites,
+  startSiteReview
 } = require("../controller/site.js");
 
 const {
@@ -21,7 +22,7 @@ const {
 } = require("../middlewares/siteMediaUpload");
 
 const siteRouter = express.Router();
-
+const { authorizeSite } = require("../middlewares/siteWorkflow");
 
 // ==========================================
 // 1. SITE CRUD ROUTES
@@ -60,7 +61,13 @@ siteRouter.delete(
   deleteSitebyId
 );
 
-
+// Start review of a submitted historical site
+siteRouter.post(
+  "/:id/start-review",
+  passport.authenticate("jwt", { session: false }),
+  authorizeSite("view"),
+  startSiteReview
+);
 // ==========================================
 // 2. MEDIA UPLOAD
 // ==========================================
@@ -110,6 +117,5 @@ siteRouter.put(
   passport.authenticate("jwt", { session: false }),
   setCoverMedia
 );
-
 
 module.exports = siteRouter;
